@@ -1,5 +1,7 @@
 # Vikash Studio
 
+[![tests](https://github.com/VIKASH1426/vikash-studio/actions/workflows/tests.yml/badge.svg)](https://github.com/VIKASH1426/vikash-studio/actions/workflows/tests.yml)
+
 A local platform that runs AI coding agents through a controlled engineering workflow: plan, build, verify, review, approve.
 
 ![Vikash Studio headquarters](docs/images/home.png)
@@ -19,6 +21,18 @@ A coding agent saying "done" is not evidence. Vikash Studio puts a deterministic
 ![Code map](docs/images/code-map.png)
 
 ## Architecture
+
+```mermaid
+flowchart LR
+    You[You: terminal or dashboard] --> C[Controller]
+    C --> R{Risk}
+    R -->|low| B[Builder]
+    R -->|high| A[Architecture and test design] --> B
+    B --> V[Controller runs the checks]
+    V -->|fail| X[Repair, with limits] --> V
+    V -->|pass| Q[Review and QA, when required]
+    Q --> O[Your approval]
+```
 
 | Layer | Files | Job |
 |---|---|---|

@@ -53,3 +53,7 @@ Choose **Try incident tracker** for a sample project that uses no AI. See [SETUP
 - Version 7.2 has not been validated with a live model run. See [known limitations](docs/KNOWN-LIMITATIONS.md).
 
 Built with AI coding agents. I set the requirements, made the design decisions and approved the results.
+
+## Licence
+
+[MIT](LICENSE).

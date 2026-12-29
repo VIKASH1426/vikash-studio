@@ -1,0 +1,1123 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Vikash Studio 7.2 · Local</title>
+<style>:root{color-scheme:dark;--base:#0b1017;--panel:#111923;--layer:#18232f;--text:#edf3fa;--muted:#96a7b9;--edge:#24313e;--accent:#63ebbf;--gap:22px;--radius:14px;--shadow:0 24px 80px #0005;--ease:cubic-bezier(.2,.78,.25,1);--nav:238px;--bar:72px;--amber:#ffca78}
+:root[data-theme=day]{color-scheme:light;--base:#eef3f6;--panel:#fff;--layer:#e4edf1;--text:#142334;--muted:#536578;--edge:#ccd9e0;--shadow:0 20px 60px #213f5015}
+:root.compact{--gap:13px;--bar:58px}
+:root.narrow{--nav:82px}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 "Segoe UI Variable", "Segoe UI",sans-serif;color:var(--text);background:var(--base);--line:var(--edge);--ink:var(--text)}
+button,a,select,input,textarea{font:inherit;max-width:100%;border:1px solid var(--edge);border-radius:9px;color:var(--text);background:var(--layer);padding:10px 15px}
+a,button{font-weight:550;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:background .16s,color .16s,transform .16s,border-color .16s}
+button:hover,a:hover{background:color-mix(in srgb,var(--accent) 8%,var(--layer));border-color:color-mix(in srgb,var(--accent) 45%,transparent);transform:translateY(-1px)}
+button:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+input,textarea,select{width:100%;margin:6px 0 14px;background:var(--base)}
+textarea{min-height:96px}label{font-size:13px;display:block;font-weight:550}label:first-letter{text-transform:uppercase}
+h1,h2,h3,p{margin:0 0 12px}h1{font-size:32px;letter-spacing:-1.2px;line-height:1.14}h2{font-size:19px;letter-spacing:-.45px}h3{font-size:15px}
+p,small{color:var(--muted)}small{font-size:12px}h2 small{margin-left:6px;font:12px Consolas,monospace;letter-spacing:0}
+.icon{height:18px;width:18px;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;fill:none;flex:none}
+.mark{width:33px;height:32px;color:var(--accent)}
+#top,.tabs,.utilities,.row,header,.sectionTitle,.filters,.empty,.environment h2,.environment>div{display:flex;align-items:center;gap:10px}
+#top,header,.sectionTitle,.environment>div{justify-content:space-between}
+#top{height:var(--bar);padding:0 4.3vw;background:var(--base);border-bottom:1px solid var(--edge);position:sticky;top:0;z-index:10}
+#top button,.link,aside button,#results button{border:0;background:none;color:var(--muted)}
+#top .brand{font-size:19px;letter-spacing:-.7px;font-weight:650;color:var(--text);padding:0}
+.brand small{border:1px solid var(--edge);border-radius:5px;padding:1px 5px;font-size:10px;letter-spacing:0}
+.tabs{height:100%}.tabs button{height:100%;border-radius:0;position:relative}
+#top .selected,#top button:hover,.link:hover{color:var(--accent)}
+.selected:after{position:absolute;content:"";inset:auto 10px 0;height:2px;background:currentColor}
+#top .founder{width:35px;height:35px;border:1px solid #68dfbc55;border-radius:50%;background:#163c38;color:#93f4d8}
+#top [data-a=palette]{font:12px Consolas,monospace;border:1px solid var(--edge);padding:7px 10px}
+.onlyIcon span,.global aside,.global #head,.focus aside,.focus #top,.narrow aside button span,.narrow aside small,.narrow aside select,.narrow #tools{display:none}
+main{margin-left:var(--nav);padding:32px 3vw;transition:margin .25s var(--ease);min-width:0}
+.global main,.focus main{margin:auto;max-width:1660px;padding:28px 4.3vw 64px}
+aside{position:fixed;inset:var(--bar) auto 0 0;overflow:auto;background:var(--panel);width:var(--nav);padding:20px 16px;border-right:1px solid var(--edge);transition:width .25s var(--ease)}
+aside button{width:100%;justify-content:flex-start;padding:10px 12px;margin:1px 0;white-space:nowrap}
+aside small,.eyebrow,.kicker{font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:1.65px;color:var(--muted);display:block;margin:18px 0 10px}
+#tools{color:var(--muted);font-size:12px}
+#menu button.on,#results button.on{background:color-mix(in srgb,var(--accent) 11%,transparent);color:var(--accent)}
+#menu button:nth-child(5),#menu button:nth-child(10){margin-top:16px}
+header{margin-bottom:22px;flex-wrap:wrap}.row{flex-wrap:wrap}.eyebrow{margin-top:0}
+.welcome{position:relative;isolation:isolate;display:grid;grid-template-columns:41% 59%;align-items:center;min-height:440px;border:1px solid #2b3b4c;border-radius:21px;background:radial-gradient(ellipse at 75% 42%,#204361 0%,#112439 37%,transparent 67%),linear-gradient(110deg,#101b27,#101b29 55%,#122434);overflow:hidden;color:#f6f9ff}
+.welcome:before{content:"";position:absolute;inset:0;background:linear-gradient(#7aabc916 1px,transparent 1px),linear-gradient(90deg,#7aabc916 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(100deg,transparent 10%,black 80%);z-index:-1}
+.intro{padding:44px 0 44px 4vw;z-index:1}.kicker{display:flex;align-items:center;gap:10px;color:#7beace;margin:0 0 24px;font-family:Consolas,monospace}
+.kicker i,.good:before{display:inline-block;content:"";width:7px;height:7px;border-radius:50%;background:#69eec0;box-shadow:0 0 12px #6fffd761}
+.intro h1{font-size:clamp(41px,4.75vw,80px);font-weight:580;letter-spacing:-.055em;line-height:1.03;overflow-wrap:anywhere}
+em{color:var(--accent);font-style:normal}.intro p{font-size:18px;color:#b8c9da;margin:19px 0 29px}
+.intro button{padding:12px 18px}.intro [data-a=connect],.tour{color:#e6eef6;background:#203348;border-color:#385067}
+.primary{background:var(--accent);border-color:transparent;color:#062d28}.primary:hover{background:color-mix(in srgb,var(--accent) 85%,white)}
+.link{padding:7px 0;font-size:13px}.intro .link{padding-left:0;color:#b4c6d9;margin-top:9px}
+.scene{position:relative;align-self:stretch;display:grid;align-content:center;padding:9px 1vw 0 0}
+.office{display:block;width:100%;max-height:69vh;filter:drop-shadow(0 20px 18px #03091675);margin:auto;overflow:visible}
+.scene .office{max-height:550px;transition:transform .55s var(--ease)}
+.scene:hover .office{transform:translateY(-3px)}
+.tour{position:absolute;bottom:20px;right:21px;font-size:12px;padding:7px 11px}
+.sectionTitle{margin:26px 0 13px}.sectionTitle h2{margin:0}
+.staff{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--edge);background:var(--panel);border-radius:var(--radius);overflow:hidden}
+.staff button{border:0;background:none;justify-content:flex-start;gap:11px;text-align:left;min-width:0;padding:var(--gap) 12px;border-radius:0}
+.staff button:hover{background:var(--layer)}.staff small{display:block;font-size:11px;font-weight:400;line-height:1.3}
+.avatar{width:42px;height:42px;border-radius:50%;flex:none;overflow:hidden}
+.lower{display:grid;grid-template-columns:2.25fr 1fr;gap:28px}.lower>section{min-width:0}
+.environment,.project,.empty,.card,dialog{background:var(--panel);border:1px solid var(--edge);border-radius:var(--radius);padding:var(--gap);overflow-wrap:anywhere;min-width:0}
+.environment{margin-top:30px}.environment>div{padding:9px 0;border-bottom:1px solid var(--edge)}
+.good{color:var(--accent)}.good:before{margin-right:8px;width:6px;height:6px}
+.empty{grid-column:1/-1;padding:34px;gap:20px;flex-wrap:wrap}.empty>.icon{width:38px;height:38px;color:var(--accent)}.empty h3,.empty p{margin:0}.empty button{margin-left:auto}
+.gallery,.grid,.choices{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))}
+.gallery.list{display:block}.list .project,.card{margin-bottom:15px}
+.cover{width:100%;justify-content:flex-start;min-height:72px;margin-bottom:15px;background:linear-gradient(120deg,hsl(var(--hue) 35% 26%),#17263a);color:#fff}
+.filters select{width:160px}.filters{margin-bottom:15px}.project button{font-size:13px;padding:8px}.project .row{margin-top:12px}
+progress{width:100%;display:block;height:7px;accent-color:var(--accent);margin:12px 0}
+dialog{width:min(560px,95vw);max-height:90dvh;box-shadow:var(--shadow);color:var(--text)}
+dialog[open]{animation:arrive .22s var(--ease)}dialog::backdrop{background:#020710ad}
+dialog.drawer{margin:0 0 0 auto;height:100dvh;max-height:100dvh;border-radius:0;animation:slide .28s var(--ease)}.drawer .avatar{width:82px;height:82px}
+#results button{width:100%;justify-content:flex-start}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 Consolas,monospace;background:var(--base);padding:15px;border-radius:9px;max-height:360px;overflow:auto}
+.hero{background:linear-gradient(110deg,var(--panel),var(--layer));padding:32px}.hero h1{color:var(--accent)}
+.tag,.award{background:#57d9b41c;color:var(--accent);border-radius:6px;display:inline-flex;align-items:center;padding:4px 9px;font-size:12px;gap:8px;margin-right:6px}
+.award .mark{width:18px;height:18px}big{display:block;font-size:29px;font-weight:600}
+.danger{color:#fa9188}.line{border-bottom:1px solid var(--edge);padding:12px 0}
+.board{display:grid;grid-template-columns:repeat(4,minmax(215px,1fr));gap:14px;overflow:auto}.board>div{background:color-mix(in srgb,var(--panel) 55%,transparent);padding:10px;border-radius:12px}.board .card{padding:15px}.board button{padding:7px 10px}.board h2{font-size:15px}.board .avatar{width:30px;height:30px;vertical-align:middle}
+.map{display:grid;grid-template-columns:190px minmax(0,1fr) 290px;gap:12px}.map .card{padding:14px}
+.canvas{overflow:auto;background:radial-gradient(var(--edge) 1px,transparent 1px) 0 0/18px 18px,var(--panel)}
+.canvas svg{width:100%;min-width:485px;transition:width .24s var(--ease);touch-action:none;cursor:grab}.node,.occupant,summary{cursor:pointer}.node:hover rect{stroke:var(--accent);stroke-width:3}
+.symbols{max-height:510px;overflow:auto}.symbols button{width:100%;justify-content:start;text-align:left;font-size:13px;margin-bottom:5px}
+#view:fullscreen{background:var(--base);overflow:auto;padding:24px}#toast{position:fixed;right:20px;bottom:20px;z-index:15;background:var(--layer);padding:14px 22px;border-radius:12px;box-shadow:var(--shadow)}#toast:empty{display:none}
+.occupant:hover,.occupant:focus{filter:drop-shadow(0 0 6px #8affdc)}
+.head,.eyes,.hands{transform-box:fill-box;transform-origin:center}
+.head{animation:idle 5s ease-in-out var(--delay) infinite}.eyes{animation:blink 6s var(--delay) infinite}.signal{animation:signal 5s infinite alternate}.working .hands{animation:type .27s infinite alternate}.working .head{animation-duration:1.8s}
+[data-light=Day] .office{filter:brightness(1.23) saturate(.93)}
+[data-theme=day] .welcome{--accent:#77edd1}
+.enter,details[open]>div{animation:arrive .3s var(--ease)}.skeleton{height:40vh;border-radius:18px;background:var(--layer);animation:signal .7s alternate infinite}
+@keyframes arrive{from{opacity:0;transform:translateY(7px)}}
+@keyframes slide{from{transform:translateX(90%)}}
+@keyframes idle{45%{transform:translateY(1.6px) rotate(3deg)}70%{transform:rotate(-3deg)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes signal{to{opacity:.68}}@keyframes type{to{transform:translateY(3px)}}
+.hidden *{animation-play-state:paused!important}[data-motion=Subtle] .head{animation:none}
+[data-motion=Off] *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:1250px){.staff{grid-template-columns:repeat(4,1fr)}.map{grid-template-columns:190px minmax(0,1fr)}#detail{grid-column:1/-1}.intro button{padding:10px}.intro{padding-left:28px}.welcome{grid-template-columns:44% 56%}}
+@media(max-width:960px){.tabs button,.utilities button{padding:6px}.tabs .icon,.brand small{display:none}.lower{grid-template-columns:1fr}.staff{grid-template-columns:repeat(3,1fr)}.scene .office{max-height:420px}.welcome{grid-template-columns:1fr}.intro{padding:30px 24px 0}.tour{bottom:8px;right:8px}.intro p{margin:10px 0 20px}}
+@media(max-width:760px){#top{flex-wrap:wrap;height:auto;padding:12px 15px 0;gap:6px}.tabs{order:3;width:100%;justify-content:space-around}.tabs button{padding:10px 3px}#top .brand{font-size:16px}.utilities{gap:3px}#top [data-a=palette] span{display:none}.staff{grid-template-columns:repeat(2,minmax(0,1fr))}.staff button{padding:13px 8px;gap:7px}.staff small{font-size:10px}.avatar{width:34px;height:34px}main,.global main{margin:0;padding:16px}.map{display:block}.symbols{max-height:137px}aside{position:static;width:100%!important;padding:8px 15px}aside small,#tools,aside [data-a=collapse]{display:none}aside button{width:auto}#menu{display:flex;overflow:auto}#menu button{margin:0!important}.narrow aside button span{display:inline}.narrow aside select{display:block}.intro .row{gap:6px}.intro button{font-size:12px;padding:9px}.intro{padding:24px 16px 0}.intro h1{font-size:38px}.intro p{font-size:15px}.tour{font-size:10px}.kicker{font-size:10px}.lower{gap:0}.empty{padding:18px}.empty button{margin:0}.sectionTitle h2{font-size:16px}.choices{display:block}}
+.priorities{display:none}.priorities.dragging{display:flex}.priorities div{flex:1;padding:16px;background:var(--layer);border:1px dashed var(--accent);margin:10px 0;text-align:center}.priorities div:hover{color:var(--accent)}.workflow{margin-top:20px}.workflow>.row{padding:10px 0;border-bottom:1px solid var(--edge)}.workflow .card{margin:0}.map details{padding:10px;border-bottom:1px solid var(--edge)}.map details button{margin:5px 2px}.node:hover{filter:brightness(1.14)}#traceFilter{width:180px}
+.map.wide{display:block}.map.wide>:first-child,.map.wide #detail{display:none}.map.wide .canvas svg{height:65vh}.map #detail{max-height:76vh;overflow:auto}.map>.card{align-self:start}.map .canvas{min-height:455px}.orbit:hover{stroke-width:4}.tag{transition:color .2s}.staff~button{margin-top:15px}.board [draggable=true]{cursor:grab}#view>p{overflow-wrap:anywhere}.board{margin-top:12px}
+
+#hub72{min-width:0;overflow-wrap:anywhere}.hnav,.tools72{gap:7px;margin-bottom:18px}.tools72>*{width:auto;max-width:100%;min-width:0}.tools72 input{flex:1 1 170px}.hnav button{font-size:13px}.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px}.hgrid>*{min-width:0}.hsplit{display:grid;grid-template-columns:minmax(200px,32%) minmax(0,1fr);gap:15px}.hlist,.hcanvas{overflow:auto;max-height:480px;position:relative}.hlist button{width:100%;text-align:left;margin-bottom:6px}.hcanvas{border:1px solid var(--line);border-radius:16px;background:radial-gradient(#7492ab33 1px,transparent 1px) 0 0/18px 18px;margin-bottom:16px}.hnode{position:absolute;display:block;width:188px;height:65px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left;background:var(--panel)}#hub72 [aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--panel) 90%,var(--accent))}#hub72 pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:370px;overflow:auto}#hub72 :focus-visible{outline:2px solid var(--accent)}@media(max-width:760px){.hsplit{grid-template-columns:minmax(0,1fr)}.hlist{max-height:210px}}
+</style>
+<div id="top"></div>
+<aside><button data-a="collapse" aria-label="Toggle sidebar">&#9776;</button><small>Workspace</small><select id=projects aria-label="Project"></select><button data-a=new>＋ New or link project</button><nav id=menu></nav><small>Local environment</small><div id=tools></div></aside>
+<main><header id=head></header><section id=view></section></main><dialog id=modal></dialog><div id=toast role=status></div>
+<style>
+.console7{border:1px solid #6bb79c45;border-radius:17px;padding:18px;margin:16px 0;background:#10232c;color:#edfff9;box-shadow:0 8px 28px #02091214}
+.console7 h2{color:#edfff9;margin:0 auto 4px 0}.console7 small,.console7 p{color:#b6cdcf}.console7 .tag{background:#193b3c;color:#94f6cf}
+button.stage7{border:none;border-top:1px solid #a2cdd325;background:transparent;display:grid;grid-template-columns:1fr 2fr 1fr;gap:15px;text-align:left;color:#effffb;padding:14px 6px;width:100%;border-radius:0;line-height:1.5;font-weight:400;font-variant-numeric:tabular-nums}
+.stage7 span{min-width:0;overflow-wrap:anywhere}.stage7 strong,.stage7 b{color:#86efc8}.stage7 small,.budget7 small{display:block;font-size:12px}
+.stage7 i{display:block;height:3px;background:#73dcb5;margin-top:5px}.stage7:hover{background:#20404b}.live7{border-left:3px solid #6bf2c2!important}
+.budget7{margin:10px 0 15px;overflow-wrap:anywhere}.budget7 progress{height:5px;margin:6px 0;accent-color:#38cfa6;width:100%}
+:focus-visible{outline:3px solid #48bcab!important;outline-offset:3px}
+@media(max-width:660px){button.stage7{grid-template-columns:1fr 1fr}.stage7 span:nth-child(2){grid-column:1/-1;grid-row:2}.console7{padding:12px}}
+@media(prefers-reduced-motion:no-preference){.live7 i{animation:running7 1.6s infinite alternate}@keyframes running7{to{opacity:.3}}}
+</style>
+<script nonce="NONCE_VALUE">
+const $=s=>document.getElementById(s),e=v=>String(v??'').replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';'),btn=(a,l,id='',c='')=>'<button class="'+c+'" data-a="'+a+'" data-id="'+e(id)+'">'+e(l)+'</button>',opt=(a,v)=>a.map(x=>'<option '+(v===x?'selected':'')+'>'+e(x)+'</option>').join(''),roles=['Lead','Mira','Dev','Arun','Nila','Sam','Kai'],pages=['Overview','Task board','Code Map','Virtual office','Memory','Changes','Run history','Settings','Requirements','Architecture','Testing','Analytics','Knowledge Hub']
+let pid=localStorage.project||'',p,page='Overview',tools,g,current=0,timer,zoom=1,epoch=0
+// Isometric floor in world units. Depth sorting keeps furniture and occupants occluded.
+const identity=['#64ebc3','#fa9d8a','#a9acff','#6cc8ff','#f5aada','#ffca72','#96da8c']
+const titles=['Engineering Lead','Product Discovery','Requirements Analyst','Backend Engineer','Frontend Engineer','Quality Reviewer','Learning Mentor']
+const names=['Lead Codex',...roles.slice(1)]
+function portrait(i){
+ const skin=['#cf875e','#ffd0a2','#bf724c','#ac6444','#ebad85','#f2b085','#e7ad82'][i]
+ const hair=['#20263c','#79392e','#392633','#151e2d','#42315d','#aa5731','#21354a'][i]
+ return `<g class="person person${i}" style="--tone:${identity[i]};--delay:-${i*.57}s">
+ <path d="M-17 22Q-17 3 0 5T17 22" fill="var(--tone)"/><path d="M-8 8L0 16L8 8" fill="none" stroke="#ffffff78" stroke-width="2"/>
+ <g class="head">${[1,4].includes(i)?'<rect x="-14" y="-14" rx="10" width="28" height="26" fill="'+hair+'"/>':''}
+ <rect x="-11" y="-16" width="22" height="24" rx="9" fill="${skin}"/>
+ <path d="${['M-12 -3L-13 -17L-8 -16L-5 -22L10 -18L13 -6L6 -12L-8 -10Z','M-12 0Q-18 -24 2 -19Q17 -20 12 2L5 -13L-9 -5Z','M-12 -5Q-18 -17 -10 -18Q-7 -24 0 -20Q12 -24 13 -10L10 -4L5 -11L-7 -10Z','M-12 -4L-11 -16Q-5 -23 11 -17L13 -5L7 -10L-8 -12Z','M-13 0Q-20 -21 0 -19Q17 -21 13 3L6 -13L0 -6L-8 -7Z','M-12 -5L-12 -18L-4 -16L5 -22L12 -15L11 -6L6 -12L-9 -9Z','M-11 -4Q-17 -20 -1 -21Q14 -20 12 -4L6 -11L-6 -8Z'][i]}" fill="${hair}"/>
+ ${i===1?'<circle cx="-8" cy="-18" r="6" fill="'+hair+'"/>':''}
+ ${i===3?'<path d="M-11 0Q0 9 11 0Q10 10 0 10Q-10 10 -11 0" fill="'+hair+'"/>':''}
+ <g class="eyes" fill="#222031"><circle cx="-5" cy="-3" r="1.45"/><circle cx="5" cy="-3" r="1.45"/></g>
+ ${[2,6].includes(i)?'<path d="M-10 -6H-1V0H-9ZM1 -6H10L9 0H1ZM-1 -4H1" fill="none" stroke="#27253a" stroke-width="1.4"/>':''}
+ <path d="M-2 2Q0 4 3 2" fill="none" stroke="#84483a" stroke-linecap="round"/>
+ ${[0,5].includes(i)?'<path d="M-13 -4V-10A13 13 0 0 1 13 -10V-4" stroke="#8fabbf" fill="none" stroke-width="2"/><path d="M-13 -7V0M13 -7V0" stroke="var(--tone)" stroke-width="5"/>':''}</g></g>`
+}
+function avatar(i){return `<svg class="avatar" viewBox="-22 -24 44 46" style="background:${identity[i]}25">${portrait(i)}</svg>`}
+function office(tasks=[]){
+ let seed=322
+ const rand=()=>((seed=seed*16807%2147483647)/2147483647)
+ const pt=(x,y,z=0)=>[425+x-y,126+(x+y)*.48-z]
+ const polygon=(points,fill,stroke='none')=>`<polygon points="${points.join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width=".8"/>`
+ function block(x,y,z,w,d,h,top,left='#22334a',right='#16243b'){
+  let a=pt(x,y,z+h),b=pt(x+w,y,z+h),c=pt(x+w,y+d,z+h),f=pt(x,y+d,z+h)
+  return polygon([f,c,pt(x+w,y+d,z),pt(x,y+d,z)],left)+polygon([b,c,pt(x+w,y+d,z),pt(x+w,y,z)],right)+polygon([a,b,c,f],top)
+ }
+ function place(x,y,z,art,side=0){
+  return `<g transform="translate(${pt(x,y,z)}) matrix(1 ${side*.48} 0 1 0 0)">${art}</g>`
+ }
+ function plant(x,y,z=0){
+  let leaves=''
+  for(let j=0;j<11;j++){
+   let u=rand()*44-22,v=rand()*26+18
+   leaves+=`<path d="M0 -12Q${u-10} -28 ${u} -${v}Q${u+6} -20 0 -12" fill="${['#1c8277','#53b699','#276c69','#77d0a6'][j%4]}"/>`
+  }
+  return place(x,y,z,'<ellipse cy="1" rx="15" ry="6" fill="#0a152880"/><path d="M-11 -16H11L8 0Q0 6 -8 0Z" fill="#90a8bc"/><ellipse cy="-16" rx="11" ry="4" fill="#213248"/>'+leaves)
+ }
+ function screen(x,y,z,w,color,side=1){
+  let code=''
+  for(let j=0;j<8;j++)code+=`<rect x="${4+j%3*3}" y="${5+j*w*.058}" width="${w*(.18+rand()*.49)}" height="1.6" fill="${j%3?color:'#ffc481'}"/>`
+  return place(x,y,z,`<rect width="${w}" height="${w*.6}" rx="3" fill="#08182b" stroke="#7194ac" stroke-width="1.7"/><g class="signal">${code}</g>`,side)
+ }
+ let floor=block(0,0,-28,400,370,25,'#34465d','#253950','#122236')+block(0,0,-7,400,370,3,'#466276','#5fc3c6','#267b91')+block(0,0,-4,400,370,5,'url(#ground)','#53687f','#2f455f')
+ for(let x=0;x<400;x+=25)floor+=block(x,0,1,.65,370,0,'#98b7c01e')
+ for(let y=0;y<370;y+=25)floor+=block(0,y,1,400,.65,0,'#98b7c01e')
+ for(let side of [-1,1]){
+  let length=side===1?400:370
+  let wall=side===1?(x,z,w,h,c)=>block(x,0,z,w,7,h,'#66859e',c):(x,z,w,h,c)=>block(0,x,z,7,w,h,'#66859e','',c)
+  floor+=wall(0,0,length,116,'#243e56')
+  for(let k=8;k<length-40;k+=51){
+   let pane='<rect width="46" height="89" fill="url(#window)"/>'
+   for(let t=0;t<6;t++){
+    let h=12+rand()*49
+    pane+=`<rect x="${t*8}" y="${89-h}" width="8" height="${h}" fill="#1a3451"/>`
+    for(let m=0;m<h-6;m+=5)if(rand()>.46)pane+=`<rect x="${t*8+2}" y="${86-h+m}" width="3" height="2" fill="${rand()>.5?'#ffd899':'#66bdde'}"/>`
+   }
+   floor+=place(side===1?k:8,side===1?8:k+46,107,pane+'<path d="M0 0H46V89H0ZM0 35H46" fill="none" stroke="#112238" stroke-width="3"/>',side)
+  }
+  floor+=wall(0,114,length,5,'#87acc4')+wall(0,109,length,3,'#ffda96')
+ }
+ floor+=place(15,310,94,'<rect width="146" height="59" rx="3" fill="#15273b" stroke="#548594"/><path d="M13 15L27 43L42 15H33L27 28L21 15Z" fill="#68fed0"/><text x="49" y="33" font-size="12" font-weight="700" fill="#b0ffe6">VIKASH STUDIO</text>',-1)
+ floor+=screen(104,10,98,94,'#61e5c8')
+ floor+=place(241,9,96,'<rect width="83" height="50" fill="#bbd1d6" stroke="#33495d" stroke-width="4"/>'+Array.from({length:12},(_,i)=>`<rect x="${7+i%4*18}" y="${7+Math.floor(i/4)*13}" width="13" height="9" fill="${['#ffc879','#708fae','#64b6a9'][i%3]}"/>`).join(''),1)
+ let objects=[]
+ const add=(x,y,art)=>objects.push([x+y,art])
+ for(let j=0;j<3;j++){
+  let x=329+j*22
+  add(x,35,block(x,10,1,21,25,84,'#526980','#11253b')+Array.from({length:10},(_,k)=>place(x+2,36,80-k*7,'<path d="M0 0H17" stroke="#415870" stroke-width="4"/><circle class="signal" cx="3" r="1.4" fill="#7cffe1"/>',1)).join(''))
+ }
+ // Shared library and coffee bar
+ for(let y of [21,264]){
+  let unit=block(11,y,1,24,78,36,'#bb8965','#544350','#755646')
+  for(let j=0;j<9;j++)unit+=block(25,y+4+j*5,37,9,4,9+rand()*9,['#fabd74','#72afa8','#d7e1d4'][j%3],'#344357',['#b27154','#46777e','#afb5ab'][j%3])
+  add(35,y+36,unit+block(14,y+56,37,18,16,18,'#708798')+plant(25,y+79,37))
+ }
+ const stations=[[70,70],[182,69],[288,78],[82,183],[219,184],[337,189],[173,294]]
+ stations.forEach(([x,y],i)=>{
+  let color=identity[i],job=tasks.find(t=>t.activeAgent===roles[i]&&t.state==='Running')
+  let art=place(x+25,y+30,2,'<ellipse rx="77" ry="40" fill="url(#pool)"/>')
+  for(let dx of [0,65])art+=block(x+dx,y,1,4,34,29,'#637688')
+  art+=block(x-2,y-2,30,75,39,5,'#bd9274','#88624e','#59454a')+block(x+5,y+7,35,37,7,5,'#36475a')
+  art+=screen(x+2,y+9,68,44,color)+screen(x+48,y+8,60,22,'#a2c8ed')
+  art+=block(x+14,y+23,35,31,9,1,'#344257')+block(x+53,y+25,35,6,6,9,'#613f31','#e6d9c5','#bda38a')
+  art+=block(x+27,y+43,1,24,17,20,'#516684')+place(x+38,y+52,45,`<g class="occupant ${job?'working':''}" tabindex="0" role="button" aria-label="${names[i]}" data-a="agent" data-id="${i}"><rect x="-25" y="-28" width="50" height="55" fill="transparent"/><title>${names[i]} · ${job?job.state:'Idle'}</title>${portrait(i)}<path class="hands" d="M-14 17L-21 7M13 17L16 9" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round"/><circle cx="15" cy="-17" r="4" stroke="#142237" stroke-width="1.8" fill="${job?'#64ffb5':'#96a7b8'}"/></g>`)
+  add(x+38,y+52,art)
+ })
+ // Founder station faces the shared floor. Leave a clear aisle east of the desk.
+ let founder=block(53,269,2,101,80,1,'#21484e')
+ founder+=block(64,285,3,74,32,25,'#96735e','#715145','#523c39')
+ founder+=block(60,282,28,82,39,4,'#dfb788','#b88d6b','#90614c')
+ founder+=screen(68,290,67,52,'#7aead6')
+ founder+=block(78,308,32,32,8,2,'#394354')+block(121,304,32,12,12,2,'#d9e5da')
+ founder+=block(86,328,3,28,16,21,'#4a6571')+block(86,340,20,28,6,27,'#658394','#345260')
+ founder+=place(61,322,27,'<text x="3" y="9" fill="#ffde9d" font-size="7" font-weight="700">FOUNDER</text>',1)
+ add(100,326,founder)
+ let meeting=block(288,269,2,93,76,1,'#26394e')
+ for(let j=0;j<3;j++)for(let y of [270,332])meeting+=block(295+26*j,y,3,17,14,17,'#578d92')
+ meeting+=block(298,288,5,69,33,22,'#aa805d')+block(291,284,25,83,40,5,'#e2b78c','#926848','#704b41')+plant(337,305,30)
+ add(337,310,meeting)
+ for(let [x,y] of [[18,129],[131,34],[223,36],[384,108],[155,157],[304,243],[46,346],[266,346],[384,351]])add(x,y,plant(x,y,2))
+ for(let [x,y] of [[31,230],[224,18],[381,70],[30,152]]){
+  add(x,y,place(x,y,1,'<path d="M0 0V-68" stroke="#d7b280" stroke-width="3"/><circle cy="-62" r="48" fill="url(#lamp)"/><path d="M-8 -76H8L14 -58H-14Z" fill="#ffcc80"/><ellipse cy="-58" rx="14" ry="3" fill="#fff0bd"/>'))
+ }
+ return `<svg class="office" viewBox="22 -4 846 552" aria-label="Interactive engineering office">
+ <defs><linearGradient id="window" x2="0" y2="1"><stop stop-color="#234775"/><stop offset="1" stop-color="#eea678"/></linearGradient>
+ <linearGradient id="ground" x2="1" y2=".7"><stop stop-color="#496076"/><stop offset="1" stop-color="#26394e"/></linearGradient>
+ <radialGradient id="pool"><stop stop-color="#111929"/><stop offset="1" stop-color="#12263a00"/></radialGradient>
+ <radialGradient id="lamp"><stop stop-color="#ffbe6299"/><stop offset="1" stop-color="#ffad4300"/></radialGradient></defs>
+ ${floor+objects.sort((a,b)=>a[0]-b[0]).map(a=>a[1]).join('')}</svg>`
+}
+
+const icons={
+ home:'M3 10 12 3l9 7v11H3z M9 21v-8h6v8',
+ folder:'M3 6h7l2 3h9v11H3z M3 10h18',
+ team:'M15 21v-2a6 6 0 0 0-12 0v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M16 4q7 4 0 8 M18 14q4 1 4 7',
+ search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6',
+ settings:'M3 6h5m5 0h8M3 17h11m5 0h2M13 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M19 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
+ plus:'M12 4v16M4 12h16',arrow:'M4 12h16m-7-7 7 7-7 7',play:'M8 5l11 7-11 7z',
+ grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ map:'M5 4h5v5H5zM14 15h6v6h-6zM8 9v9h6M10 6h7v9',
+ terminal:'M4 6l6 6-6 6m9 0h7',tasks:'M3 6l2 2 4-5M12 6h9M3 16l2 2 4-5M12 16h9',
+ pulse:'M2 12h5l3-9 4 18 3-9h5',book:'M5 3h14v18H5zM9 8h6M9 13h4',
+ clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v6l4 2',
+ git:'M5 3v14m0-5q13 0 13-6M8 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0M21 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ expand:'M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6',menu:'M4 6h16M4 12h16M4 18h16'
+}
+function icon(name){return '<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="'+icons[name]+'"/></svg>'}
+function action(key,label,symbol,id='',cls=''){
+ return `<button class="${cls}" data-a="${key}" data-id="${e(id)}" aria-label="${e(label)}">${icon(symbol)}<span>${e(label)}</span></button>`
+}
+const mark='<svg viewBox="0 0 40 36" class="mark"><path fill="currentColor" d="M0 3h10l10 18L30 3h10L20 36Z"/><path fill="currentColor" opacity=".65" d="M14 3h12l-6 11Z"/></svg>'
+let prefs={name:'Vikash',theme:'Midnight',accent:'Mint',density:'Comfortable',motion:'Full',graphics:'Standard',lighting:'Auto',landing:'Headquarters',sidebar:'Expanded',layout:'Board',rewards:'On',...JSON.parse(localStorage.hqPrefs||'{}')}
+let library=[],placeName='',metadata=JSON.parse(localStorage.projectLooks||'{}'),agentFilter='',lastPage='',homeView='Headquarters'
+const root=document.documentElement
+function preferences(){
+ if(!root)return
+ let hr=new Date().getHours(),day=prefs.theme==='Daylight'||prefs.theme==='Automatic'&&hr>=7&&hr<18
+ root.dataset.theme=day?'day':'night'
+ root.dataset.motion=prefs.graphics==='Economy'?'Off':prefs.motion
+ root.dataset.light=prefs.lighting==='Auto'?(day?'Day':'Night'):prefs.lighting
+ root.style.setProperty('--accent',({Mint:day?'#08785f':'#63ebbf',Sky:day?'#166ab1':'#79caff',Amber:day?'#935400':'#ffc477'})[prefs.accent])
+ root.classList.toggle('compact',prefs.density==='Compact')
+ root.classList.toggle('narrow',prefs.sidebar==='Collapsed')
+}
+function personalize(){
+ let fields={theme:['Midnight','Daylight','Automatic'],accent:['Mint','Sky','Amber'],lighting:['Auto','Day','Night'],motion:['Full','Subtle','Off'],graphics:['Standard','Economy'],density:['Comfortable','Compact'],sidebar:['Expanded','Collapsed'],layout:['Board','Workflow'],landing:['Headquarters','Projects','Last workspace'],rewards:['On','Off']}
+ modal('Personalize Studio',form('personal','<label>Founder name<input name=name required maxlength=35 value="'+e(prefs.name)+'"></label><label>Custom greeting<input name=greeting maxlength=55 placeholder="Use local time" value="'+e(prefs.greeting)+'"></label><div class=choices>'+Object.entries(fields).map(([key,options])=>'<label>'+key+'<select name="'+key+'">'+opt(options,prefs[key])+'</select></label>').join('')+'</div>','Save preferences'))
+}
+function topbar(){
+ if(!root)return
+ $('top').innerHTML='<button class=brand data-a=home>'+mark+'Vikash Studio <small>7.2</small></button><div class=tabs>'+['Headquarters','Projects','Team'].map((name,i)=>action('home',name,['home','folder','team'][i],name,placeName===name?'selected':'')).join('')+'</div><div class=utilities>'+action('palette','Ctrl K','search')+action('personal','Preferences','settings','','onlyIcon')+'<button data-a="personal" class=founder aria-label="Founder profile">'+e(prefs.name[0])+'</button></div>'
+}
+function teamRow(tasks){
+ return '<div class=staff>'+roles.map((r,i)=>{
+  let job=tasks.find(t=>t.activeAgent===r&&t.state==='Running')
+  return `<button data-a="agent" data-id="${i}">${avatar(i)}<span>${names[i]}<small>${job?job.state:titles[i]}</small></span></button>`
+ }).join('')+'</div>'
+}
+function inspectAgent(i){
+ const list=placeName?library.flatMap(x=>x.tasks.map(t=>({...t,project:x.name}))):p.tasks
+ let jobs=list.filter(t=>(t.activeAgent||t.role)===roles[i]),active=jobs.find(t=>t.activeAgent===roles[i]&&t.state==='Running')
+ let info=avatar(i)+'<h3>'+titles[i]+'</h3><p>'+(active?e(active.state+' · '+active.title):'Idle · no active Studio job')+'</p>'
+ if(!placeName){
+  const events=p.events.filter(x=>jobs.some(t=>t.id===x[1])).slice(0,10)
+  info+='<small>Recent activity</small>'+events.map(([d,,msg])=>'<p>'+e(d+' · '+msg)+'</p>').join('')
+ }
+ modal(names[i],info+jobs.slice().reverse().map(t=>{
+  let metrics=placeName?[]:p.usage.filter(x=>x[0]===t.id).map(x=>x[1])
+  return card((placeName?e(t.project+' · '+t.title):btn('detail',t.title,t.id))+'<p>'+[t.state,t.gate,t.elapsed!=null?t.elapsed+' s':'',t.deps.length+' prerequisites'].filter(Boolean).map(e).join(' · ')+'</p>'+(!placeName?'<pre>'+e(t.report||t.result||t.criteria)+'</pre>':'')+(metrics.length?'<pre>'+e(JSON.stringify(metrics))+'</pre>':''))
+ }).join(''))
+ if(root)$('modal').classList.add('drawer')
+}
+function environment(){
+ return '<section class=environment><h2>'+icon('terminal')+'Local environment</h2>'+Object.entries(tools).map(([key,found])=>'<div><span>'+e(({code:'VS Code',codex:'Codex CLI',node:'Node.js',graphify:'Graphify',git:'Git'})[key])+'</span><small class="'+(found?'good':'')+'">'+(found?'Detected':'Missing')+'</small></div>').join('')+'</section>'
+}
+function projectsHTML(full=false){
+ let search=full?$('filterText').value.toLowerCase():'',filter=full?$('filter').value:'Active'
+ let items=library.filter(x=>{
+  let style=metadata[x.id]||{}
+  return x.name.toLowerCase().includes(search)&&(filter==='Archived'?style.archived:!style.archived&&(filter!=='Pinned'||style.pin))
+ }).sort((a,b)=>Number(!!metadata[b.id]?.pin)-Number(!!metadata[a.id]?.pin)||(metadata[b.id]?.opened||0)-(metadata[a.id]?.opened||0))
+ return items.slice(0,full?items.length:3).map(x=>{
+  let m=metadata[x.id]||{},tasks=x.tasks,done=tasks.filter(t=>t.state==='Done').length,active=tasks.filter(t=>['Running','Testing'].includes(t.state)),next=active[0]||tasks.find(t=>t.state!=='Done')
+  return `<article class=project><button class=cover data-a=open data-id="${x.id}" style="--hue:${parseInt(x.id.slice(0,3),16)%360}">${icon(m.icon||'folder')}<strong>${e(x.name)}</strong></button>
+  <p>${e(next?.title|| (done?'All tasks accepted':'No tasks yet'))}</p>
+  <small>${e(x.languages.join(' · ')||(x.linked?'Linked':'Local'))} · ${e(x.latest[0]?.[0])}</small>
+  <small>${x.metrics?.measured?x.metrics.tokens.toLocaleString()+' measured tokens':'Usage unavailable'} · ${x.metrics?.failures||0} failed stages</small>
+  <progress max="${tasks.length||1}" value="${done}"></progress><small>${done}/${tasks.length} accepted · ${e(active.map(t=>t.activeAgent||t.stage||t.state).join(', ')||next?.state||'Idle')}</small>
+  <div class=row>${btn('open','Continue',x.id)}${btn('pin',m.pin?'Unpin':'Pin',x.id)}${btn('archive',m.archived?'Restore':'Archive',x.id)}${btn('emblem','Icon',x.id)}</div></article>`
+ }).join('')||'<div class=empty>'+icon('folder')+'<div><h3>'+(library.length?'No matching projects':'Your first project starts here')+'</h3><p>'+(library.length?'Try another filter.':'Create a workspace or connect a local repository.')+'</p></div>'+action('new','Create project','plus')+'</div>'
+}
+let supportsGallery=false
+async function galleryData(){
+ if(supportsGallery)return api('gallery')
+ // Running servers from the original preview expose only list and state.
+ const projects=[]
+ for(const [id,name] of (await api('list')).items){
+  const state=await api('state',{id})
+  projects.push({id,name,linked:state.linked,tasks:state.tasks,languages:[],latest:state.events.slice(0,1)})
+ }
+ return projects
+}
+async function headquarters(name='Headquarters'){
+ const ticket=++epoch
+ placeName=name;homeView=name
+ if(root){root.classList.add('global');root.classList.remove('focus');window.scrollTo(0,0)}
+ topbar()
+ $('head').innerHTML=''
+ $('view').innerHTML='<div class=skeleton></div>'
+ const data=await galleryData()
+ if(ticket!==epoch)return
+ library=data
+ const tasks=data.flatMap(x=>x.tasks),running=tasks.filter(t=>['Running','Testing'].includes(t.state)),decisions=data.filter(x=>x.tasks.some(t=>['Review','Blocked','Repair','Interrupted'].includes(t.state)))
+ let hour=new Date().getHours(),greeting=prefs.greeting||'Good '+(hour<12?'morning':hour<18?'afternoon':'evening')
+ let recent=data.find(x=>x.id===pid&&!metadata[x.id]?.archived)
+ let html=''
+ if(name==='Projects'){
+  html='<header><h1>Projects</h1><div class=row>'+action('connect','Connect repository','git')+action('new','Create project','plus','','primary')+'</div></header><div class=filters><input id=filterText aria-label="Search projects" placeholder="Search projects"><select aria-label="Filter projects" id=filter>'+opt(['Active','Pinned','Archived'],'Active')+'</select>'+action('list','List / grid','menu')+'</div><div id=gallery class=gallery></div>'
+ }else if(name==='Team'){
+  html='<h1>Engineering team</h1><p>Ambient office motion · '+running.length+' active Studio jobs</p>'+office(tasks)+teamRow(tasks)+btn('tour','Preview office walk')
+ }else{
+  html=`<section class="welcome"><div class=intro><div class=kicker><i></i> Engineering headquarters</div>
+  <h1>${e(greeting)},<br><em>${e(prefs.name)}.</em></h1>
+  <p>${running.length?e(running[0].role+' · '+running[0].title):'Your engineering team is ready.'}</p>
+  <div class=row>${action('new','New project','plus','','primary')}${action('connect','Connect project','folder')}</div>
+  ${recent?action('open','Continue '+recent.name,'arrow',recent.id,'link'):action('demo','Try incident tracker','play','','link')}</div>
+  <div class=scene>${office(tasks)}${action('home','Explore office','expand','Team','tour')}</div></section>
+  <div class=sectionTitle><h2>Engineering team <small>07</small></h2>${action('home','View office','arrow','Team','link')}</div>${teamRow(tasks)}
+  <div class=lower><section><div class=sectionTitle><h2>Recent projects</h2>${action('home','All projects','arrow','Projects','link')}</div><div class=gallery>${projectsHTML()}</div>
+  ${decisions.length?'<h2>Needs your attention</h2>'+decisions.map(x=>btn('open',x.name,x.id)).join(''):''}
+  ${recent?action('demo','Try incident tracker','play','','link'):''}</section>${environment()}</div>`
+ }
+ $('view').innerHTML=html
+ if(name==='Projects'){
+  const filter=()=>$('gallery').innerHTML=projectsHTML(true)
+  $('filterText').oninput=$('filter').onchange=filter
+  filter()
+ }
+}
+function workspaceMenu(){
+ let order=[0,3,1,8,12,2,9,4,10,5,6,11,7]
+ $('menu').innerHTML=order.map(i=>action('nav',pages[i],['grid','tasks','map','team','book','git','clock','settings','book','map','pulse','pulse','book'][i],i,page===pages[i]?'on':'')).join('')
+}
+function palette(){
+ let commands=[['Headquarters','home'],['Projects','home','Projects'],['Create project','new'],['Connect project','connect'],['Preferences and theme','personal'],['Toggle focus mode','focus'],...library.map(x=>['Open '+x.name,'open',x.id]),...names.map((x,i)=>['Inspect '+x,'agent',i])]
+ if(!placeName&&p)commands.push(['Create task','add'],['Search functions','findFunction'],['Review decisions','nav',0],...pages.map((x,i)=>[x,'nav',i]),...p.tasks.filter(t=>t.kind==='Build'&&t.ready&&!['Running','Testing','Done'].includes(t.state)).map(t=>['Run checks · '+t.title,'test',t.id]))
+ modal('Command palette','<input id=command placeholder="Search commands…" aria-label="Search commands"><div id=results></div>')
+ let field=$('command'),index=0
+ function show(){
+  let q=field.value.toLowerCase()
+  $('results').innerHTML=commands.filter(([title])=>{
+   let pos=0
+   for(let char of title.toLowerCase())if(char===q[pos])pos++
+   return pos===q.length
+  }).map(([title,k,id])=>btn(k,title,id)).join('')
+  index=0;highlight()
+ }
+ function highlight(){Array.from($('results').children).forEach((el,i)=>{el.classList.toggle('on',i===index);if(i===index)el.scrollIntoView({block:'nearest'})})}
+ field.oninput=show
+ field.onkeydown=ev=>{
+  let choices=$('results').children
+  if(!choices.length)return
+  if(ev.key==='Enter'){ev.preventDefault();choices[index].click()}
+  if(ev.key.startsWith('Arrow')){ev.preventDefault();index=(index+(ev.key==='ArrowDown'?1:-1)+choices.length)%choices.length;highlight()}
+ }
+ show();field.focus()
+}
+if(root){
+ document.addEventListener('keydown',ev=>{
+  if(ev.ctrlKey&&ev.key.toLowerCase()==='k'){ev.preventDefault();palette()}
+  if(ev.key==='Escape')root.classList.remove('focus')
+  if(ev.key==='Enter'&&ev.target.matches('.occupant,.node'))ev.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))
+ })
+ document.addEventListener('visibilitychange',()=>root.classList.toggle('hidden',document.hidden))
+ preferences()
+}
+function saveLooks(){localStorage.projectLooks=JSON.stringify(metadata)}
+function runstrip(rows,expanded=false){
+ const recent=rows.slice(expanded?-80:-5).reverse(), peak=Math.max(1,...recent.map(r=>r.tokens?.total||0))
+ return '<section class="console7"><div class=row><h2>Execution ledger</h2><span class=tag>'+e(p.depth||'Economy')+' · one worker</span></div>'+
+ (recent.length?recent.map(r=>{
+  let t=p.tasks.find(t=>t.id===r.task),amount=r.tokens?.total,model=['independent','simulation'].includes(r.type)
+  return '<button class="stage7 '+(r.status==='Running'?'live7':'')+'" data-a="execution" data-stage="'+e(r.stage)+'" data-id="'+e(r.id)+'"><span><strong>'+e(r.agent)+'</strong> / '+e(r.stage)+'<small>'+e(r.type)+' · '+e(r.status)+'</small></span><span>'+e(t?.title?.slice(0,58)||'Discussion')+'<small>'+e(r.reason||'')+'</small><small>'+(model?'Attempt '+e(r.attempt)+' · '+e(r.tools.length)+' tools · '+e(r.characters.toLocaleString())+' context chars':r.type==='human'?'Owner decision':'Local checks')+'</small></span><span><b>'+(model?e(amount==null?'Usage unknown':amount.toLocaleString()+' tokens'):'No AI usage')+'</b><small>'+(r.finished?((r.finished-r.started).toFixed(1)+' s'):'In progress')+'</small><i style="width:'+((amount||0)*100/peak)+'%"></i></span></button>'
+ }).join(''):'<p>No recorded stages yet. Terminal and dashboard runs appear here.</p>')+'</section>'
+}
+function budget7(t){
+ let b=t.budget
+ return b?'<div class=budget7><small>'+e(t.risk?.level||'Unclassified')+' · '+e(t.risk?.reasons?.join(', '))+'</small><progress value="'+Math.min(100,b.percent)+'" max="100"></progress><small>'+b.reported.toLocaleString()+' reported / '+b.limit.toLocaleString()+' tokens · '+Math.max(0,b.limit-b.reported).toLocaleString()+' remaining / '+b.missing+' missing</small></div>':''
+}
+function telemetry71(){
+ const m=p.metrics||{},x=m.totals||{},rows=(p.executions||[]).filter(r=>r.characters).slice(-18)
+ const fmt=v=>Number.isFinite(v)?v.toLocaleString():'unavailable'
+ const max=Math.max(1,...rows.map(r=>r.characters))
+ const chart=x.cachePercent==null?'<p>No paired input and cache counts yet.</p>':'<progress max="100" value="'+x.cachePercent+'"></progress><small>'+fmt(x.cachePercent)+'% cached input on paired reports</small>'
+ const bars=rows.map((r,i)=>'<rect x="'+i*16+'" y="'+(68-64*r.characters/max)+'" width="11" rx="2" height="'+64*r.characters/max+'" fill="#56c9a6"><title>'+e(r.agent)+' / '+e(r.stage)+' · '+fmt(r.characters)+' characters</title></rect>').join('')
+ return '<div class=grid>'+card('<h2>Reported usage</h2><big>'+fmt(x.total)+'</big><p>'+fmt(x.uncached)+' fresh · '+fmt(x.cached)+' cached · '+fmt(x.output)+' output</p>'+chart+'<p>'+fmt(x.missing)+' unmetered · '+fmt(x.simulations)+' simulated</p><small>Raw per accepted feature · '+fmt(m.rawPerAcceptedFeature)+'</small>')
+ +card('<h2>Studio context</h2>'+(bars?'<svg viewBox="0 0 288 72" role="img" aria-label="Recent prompt lengths in characters">'+bars+'</svg>':'<p>No model prompts recorded.</p>')+'<p>Last '+rows.length+' prompts · peak '+fmt(rows.length?max:null)+' characters</p><small>Estimated conversation tokens omitted · '+fmt(m.estimates?.omittedConversation)+'</small><div>'+btn('docs71','Estimate Markdown')+'</div>')+
+ '</div>'+card('<h2>Agent efficiency</h2><div style="overflow:auto"><table><thead><tr><th>Agent</th><th>Launch records</th><th>Raw</th><th>Fresh</th><th>Seconds</th></tr></thead><tbody>'+Object.entries(m.agents||{}).map(([agent,v])=>'<tr>'+[agent,v.executions,fmt(v.total),fmt(v.uncached),v.seconds].map(k=>'<td style="padding:8px">'+e(k)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><small>'+e(m.attribution||'')+'</small>')
+}
+function decisions71(){
+ return card('<h2>Project decisions</h2>'+Object.entries(p.memory||{}).map(([key,v])=>'<p><b>'+e(key)+'</b> · '+e(v.value)+'</p>').join('')+btn('decision71','Edit decision'))+
+ card('<h2>Discussion checkpoints</h2>'+((p.dialogue||[]).slice().reverse().map(r=>'<details><summary>'+e(r.question)+'</summary><pre>'+e(r.answer)+'</pre></details>').join('')||'<p>No terminal discussion yet.</p>'))
+}
+function efficiency7(){
+ let groups=new Map()
+ for(let r of p.executions||[]){
+   let x=groups.get(r.agent)||{runs:0,ok:0,sec:0,tokens:0,missing:0}
+   x.runs++;x.ok+=Number(['Completed','PASS','Accepted'].includes(r.status));x.sec+=r.finished?r.finished-r.started:0
+   x.tokens+=r.tokens?.total||0;x.missing+=Number(r.tokens?.total==null);groups.set(r.agent,x)
+ }
+ return card('<h2>Stage outcomes · latest 150</h2>'+Array.from(groups,([name,x])=>'<p>'+e(name)+' · '+x.ok+'/'+x.runs+' successful · '+x.sec.toFixed(1)+' s'+(['Studio','Owner'].includes(name)?'':' · '+x.tokens.toLocaleString()+' reported tokens · '+x.missing+' unmetered')+'</p>').join(''))
+}
+async function profile7(){
+ let f=await api('profile')
+ modal('Verification profile','<p>Inspect project code first. Selected checks run with your user permissions on this exact revision. Trust expires when source changes.</p><pre>'+e(f.stamp)+'</pre>'+Object.entries(f.options).filter(([n])=>!['static','fastapi','vite','npm:start','npm:dev','npm:preview'].includes(n)).map(([n,s])=>'<label><input type=checkbox name=check7 value="'+e(n)+'" '+(f.selected.names?.includes(n)?'checked':'')+'> '+e(n)+'<small>'+e(s.argv.join(' '))+'</small></label>').join('')+btn('trust7','Trust selected checks',f.stamp,'primary'))
+}
+function policy7(){
+ modal('Execution policy','<label>Depth<select id=depth7>'+opt(['Economy','Balanced','Thorough'],p.depth||'Economy')+'</select></label><label>Per-task token budget · zero uses risk defaults<input type=number id=limit7 min=0 value="'+Number(p.budget||0)+'"></label><p>Usage is available after reported turns. A single stage can exceed the budget. The separate start cap still applies.</p>'+btn('save7','Apply policy','','primary'))
+}
+
+function workArea(tasks){
+ if(page==='Requirements')return tasks.map(t=>card(btn('detail',t.title,t.id)+'<p>'+e(t.criteria||'No acceptance criteria yet')+'</p>'+btn('feedback','Revise',t.id))).join('')||btn('add','Define first requirement')
+ if(page==='Testing')return tasks.filter(t=>t.kind==='Build').map(t=>card(btn('detail',t.title,t.id)+'<pre>'+e((t.gate||'UNTESTED')+' · '+(t.report||'Awaiting checks'))+'</pre>'+(!['Done','Running','Testing'].includes(t.state)?btn('test','Run checks',t.id):''))).join('')||btn('add','Add a build task')
+ if(page==='Analytics'){
+  let done=tasks.filter(t=>t.state==='Done')
+  return card('<h2>Project journey</h2>'+ (prefs.rewards==='On'?['Workspace opened',...(tasks.some(t=>t.gate==='Pass')?['Suite passed']:[]),...(done.length?['First task accepted']:[])].map(x=>'<span class=award>'+mark+e(x)+'</span>').join(''):'')+trace())+card('<h2>Reported usage by task</h2>'+tasks.map(t=>'<p>'+e(t.title)+'</p><pre>'+e(p.usage.filter(x=>x[0]===t.id).map(x=>JSON.stringify(x[1])).join('\n')||'No usage reported')+'</pre>').join(''))
+ }
+ return ''
+}
+function workflow(tasks){
+ return '<div class=workflow>'+tasks.map(t=>'<div class=row>'+t.deps.map(id=>btn('detail',tasks.find(x=>x.id===id).title,id)+' → ').join('')+tile(t)+'</div>').join('')+'</div>'
+}
+function wireBoard(){
+ const board=document.querySelector('.board')
+ if(!board)return
+ let choices=document.createElement('div')
+ choices.className='row priorities'
+ choices.innerHTML=['High','Normal','Low'].map(x=>'<div data-rank="'+x+'">'+x+' priority</div>').join('')
+ board.before(choices)
+ for(let node of board.querySelectorAll('.card')){
+  let task=p.tasks.find(x=>x.id===node.querySelector('[data-a=detail]')?.dataset.id)
+  if(task?.state!=='Backlog')continue
+  node.draggable=true
+  node.ondragstart=ev=>{ev.dataTransfer.setData('text/plain',task.id);choices.classList.add('dragging')}
+  node.ondragend=()=>choices.classList.remove('dragging')
+ }
+ for(let target of choices.children){
+  target.ondragover=ev=>ev.preventDefault()
+  target.ondrop=async ev=>{
+   ev.preventDefault()
+   let task=p.tasks.find(x=>x.id===ev.dataTransfer.getData('text/plain'))
+   if(!task||task.state!=='Backlog')return
+   await api('schedule',{task:task.id,role:task.role,deps:task.deps,priority:target.dataset.rank})
+   await render()
+  }
+ }
+}
+function monitor(tasks){
+ let active=tasks.filter(t=>['Running','Testing','Blocked','Interrupted','Review','Repair'].includes(t.state))
+ return '<div class=row>'+btn('focus','Focus · Esc to exit')+'<select aria-label="Filter trace by agent" id=traceFilter>'+opt(['All agents',...roles],agentFilter||'All agents')+'</select></div><div class=grid>'+active.filter(t=>!agentFilter||t.role===agentFilter).map(t=>card(avatar(roles.indexOf(t.role))+' '+e(t.state)+' · '+e(t.role)+'<h3>'+e(t.title)+'</h3>'+btn('detail','Details',t.id)+'<p>Repairs '+t.attempt+' · '+(['Running','Testing'].includes(t.state)?'<span data-started="'+Number(t.started)+'">...</span>':(t.elapsed??0)+' s')+'</p>')).join('')+'</div>'
+}
+function modules(){
+ const groups=new Map()
+ g.nodes.forEach((n,i)=>{
+  if(!groups.has(n.file))groups.set(n.file,[])
+  groups.get(n.file).push(i)
+ })
+ $('chart').innerHTML='<h2>Source modules</h2>'+Array.from(groups,([name,ids])=>'<details><summary>'+e(name)+' · '+ids.length+'</summary>'+ids.slice(0,100).map(i=>btn('symbol',g.nodes[i].name,i)).join('')+'</details>').join('')
+ search()
+}
+function explore(n,i,prev,next,src){
+ let related=new Set([i]),front=[i],parents=new Map()
+ const incoming=new Map()
+ for(const [a,b] of g.links){
+  if(!incoming.has(b))incoming.set(b,[])
+  incoming.get(b).push(a)
+ }
+ for(let k=0;k<front.length&&front.length<500;k++){
+  for(let a of incoming.get(front[k])||[])if(!related.has(a)){related.add(a);parents.set(a,front[k]);front.push(a)}
+ }
+ function path(a){
+  let chain=[]
+  while(a!==undefined){chain.push(g.nodes[a].name);a=parents.get(a)}
+  return e(chain.join(' → '))
+ }
+ const tests=front.filter(a=>/test|spec/i.test(g.nodes[a].file))
+ $('detail').insertAdjacentHTML('beforeend','<h3>Definition · '+n.line+'–'+n.end+'</h3><pre>'+e(src.split('\n')[0])+'</pre><small>Return expressions in preview</small><pre>'+e(src.split('\n').filter(l=>/\breturn\b/.test(l)).slice(0,5).join('\n')||'None visible')+'</pre><h3>Incoming paths · estimated</h3>'+front.slice(1,16).map(a=>'<p>'+path(a)+'</p>').join('')+'<small>Reachable tests</small><div>'+tests.slice(0,10).map(a=>btn('symbol',g.nodes[a].name,a)).join('')+'</div>')
+ let svg=$('chart').querySelector('svg')
+ if(!svg)return
+ const modified=new Set(g.modified||[])
+ for(const item of svg.querySelectorAll('.node')){
+  let id=Number(item.dataset.id),rect=item.querySelector('rect')
+  if(rect){
+   rect.setAttribute('fill',id===i?'#164a47':'#172839')
+   rect.setAttribute('stroke',modified.has(id)?'#ffae52':category(g.nodes[id].file)[1])
+   item.querySelectorAll('text').forEach((label,index)=>label.setAttribute('fill',index?'#a8bed3':'#edf4fb'))
+  }
+ }
+ if(g.modified!==null&&g.modified!==undefined){
+  const touched=front.slice(1).filter(id=>modified.has(id))
+  $('detail').insertAdjacentHTML('afterbegin','<p>'+(modified.has(i)?'Modified relative to HEAD':'No overlapping Git change')+' / '+touched.length+' changed callers</p>')
+ }
+ const view=svg.viewBox.baseVal
+ let drag
+ svg.onpointerdown=ev=>{
+  let node=ev.target.closest('.node')
+  drag={x:ev.clientX,y:ev.clientY,node,dx:0,dy:0}
+  if(node){let t=node.transform.baseVal.consolidate()?.matrix;drag.dx=t?.e||0;drag.dy=t?.f||0}
+ }
+ svg.onpointermove=ev=>{
+  if(!drag||!ev.buttons)return
+  let scale=svg.getScreenCTM().a,dx=(ev.clientX-drag.x)/scale,dy=(ev.clientY-drag.y)/scale
+  if(!drag.moved&&Math.hypot(dx,dy)<3)return
+  drag.moved=true
+  svg.setPointerCapture(ev.pointerId)
+  drag.x=ev.clientX;drag.y=ev.clientY
+  if(!drag.node){view.x-=dx;view.y-=dy;return}
+  drag.dx+=dx;drag.dy+=dy
+  drag.node.setAttribute('transform','translate('+drag.dx+' '+drag.dy+')')
+  for(const line of svg.querySelectorAll('path[data-edge]')){
+   const [start,end]=line.dataset.edge.split(',')
+   if(line.classList.contains('orbit')){
+    const pos=id=>svg.querySelector('[data-id="'+id+'"]').transform.baseVal.consolidate().matrix
+    const a=pos(start),b=pos(end),distance=Math.hypot(b.e-a.e,b.f-a.f)||1
+    line.setAttribute('d','M'+a.e+' '+a.f+' L'+(b.e-22*(b.e-a.e)/distance)+' '+(b.f-22*(b.f-a.f)/distance))
+    continue
+   }
+   const centre=id=>{
+    const node=svg.querySelector('[data-id="'+id+'"]'),box=node.getBBox(),t=node.transform.baseVal.consolidate()?.matrix
+    return [box.x+(t?.e||0)+91,box.y+(t?.f||0)+29]
+   }
+   const [x,y]=centre(start),[u,v]=centre(end)
+   const mid=(x+u)/2
+   line.setAttribute('d','M'+(x+91)+' '+y+' C'+mid+' '+y+' '+mid+' '+v+' '+(u-91)+' '+v)
+  }
+ }
+ svg.onpointerup=svg.onpointercancel=()=>drag=null
+}
+if(root)document.addEventListener('change',ev=>{
+ if(ev.target.id==='traceFilter'){
+  agentFilter=ev.target.value==='All agents'?'':ev.target.value
+  forceRender=true;render()
+ }
+})
+function category(file){
+ if(/test|spec/i.test(file))return ['Tests','#ffc370']
+ if(/\.sql$|database|schema/i.test(file))return ['Data','#d5a5ff']
+ if(/client|integrations|external/i.test(file))return ['Integration','#f996a0']
+ if(/util|helper/i.test(file))return ['Utility','#a0bed1']
+ if(/service|api/i.test(file))return ['Service','#72ccc6']
+ if(/\.(jsx?|tsx?|css|html|vue|svelte)$/.test(file))return ['Interface','#8eb5ff']
+ return ['Core','#6de6ba']
+}
+function network(i){
+ const ids=[i],adjacent=new Map(),modified=new Set(g.modified||[])
+ for(const [a,b] of g.links){
+  if(!adjacent.has(a))adjacent.set(a,new Set())
+  if(!adjacent.has(b))adjacent.set(b,new Set())
+  adjacent.get(a).add(b);adjacent.get(b).add(a)
+ }
+ for(let k=0;k<ids.length&&ids.length<16;k++){
+  for(const other of adjacent.get(ids[k])||[]){
+   if(ids.length>=16)break
+   if(!ids.includes(other))ids.push(other)
+  }
+ }
+ const points=new Map([[i,[335,232]]])
+ ids.slice(1).forEach((id,k)=>{
+  let outer=k>=6,angle=2*Math.PI*(outer?k-6:k)/(outer?ids.length-7:Math.min(6,ids.length-1))+.15
+  points.set(id,[335+Math.cos(angle)*(outer?278:172),232+Math.sin(angle)*(outer?200:120)])
+ })
+ let edges='',nodes=''
+ for(const [a,b,relation] of g.links){
+  if(a===b||!points.has(a)||!points.has(b))continue
+  let [x,y]=points.get(a),[u,v]=points.get(b)
+  const dist=Math.hypot(u-x,v-y),dx=(u-x)/dist,dy=(v-y)/dist
+  edges+=`<path class="orbit" data-edge="${a},${b}" d="M${x} ${y} Q${(x+u)/2-dy*20} ${(y+v)/2+dx*20} ${u-dx*23} ${v-dy*23}" fill="none" stroke="${a===i||b===i?'#5ed9b3':'#65819b'}" stroke-width="2" marker-end="url(#tip)"><title>${e(relation)}</title></path>`
+ }
+ for(const [id,[x,y]] of points){
+  let node=g.nodes[id], [type,color]=category(node.file)
+  nodes+=`<g class="node" data-a="symbol" data-id="${id}" role="button" tabindex="0" transform="translate(${x} ${y})"><title>${e(node.file)} · ${type}</title>
+  <circle r="${id===i?27:18}" fill="#152536" stroke="${modified.has(id)?'#ffae52':color}" stroke-width="${id===i?3:1.5}"/>
+  <text text-anchor="middle" y="5" fill="${color}" font-size="15">ƒ</text>
+  <text text-anchor="middle" y="${id===i?45:36}" stroke="var(--panel)" stroke-width="5" paint-order="stroke" fill="var(--text)" font-size="14">${e(node.name.slice(0,16))}</text></g>`
+ }
+ $('chart').innerHTML=`<small>Connected symbols · up to 16 · drag to arrange</small><svg viewBox="0 0 670 480" style="width:${zoom*100}%"><defs><marker id="tip" orient="auto" refX="6" refY="3" markerWidth="7" markerHeight="6"><path d="M0 0L6 3L0 6Z" fill="#73cdb9"/></marker></defs>${edges+nodes}</svg>`+
+ [...new Set(ids.map(id=>g.nodes[id].file))].map(file=>'<p style="border-left:3px solid '+category(file)[1]+';padding-left:8px">'+category(file)[0]+' · '+e(file)+'</p>').join('')
+}
+function officeTour(){
+ const person=document.querySelector('.office [data-id="6"]')
+ if(!person||person.classList.contains('working'))return toast('Office tour unavailable during this assignment')
+ if(root.dataset.motion==='Off'||matchMedia('(prefers-reduced-motion: reduce)').matches)return toast('Motion is disabled')
+ if(person.getAnimations().length)return
+ // Kai follows the open aisle below the desks to the west side of the meeting table.
+ const route=[[0,0],[0,15],[34,15],[45,-9],[55,-36],[55,-36],[45,-9],[34,15],[0,15],[0,0]]
+ const frames=route.map(([x,y])=>({transform:'translate('+(x-y)+'px,'+((x+y)*.48)+'px)'}))
+ const animation=person.animate(frames,{duration:7200,easing:'ease-in-out'})
+ const button=document.querySelector('[data-a=tour]')
+ button.textContent='Demo · Kai visiting meeting table'
+ animation.onfinish=()=>button.textContent='Preview office walk'
+}
+async function refreshGallery(){
+ let ticket=epoch
+ const updated=await galleryData()
+ if(ticket!==epoch||$('modal').open)return
+ const stateKey=items=>items.map(x=>x.id+x.tasks.map(t=>t.id+t.state+t.stage+t.activeAgent).join(',')).join(',')
+ if(stateKey(updated)===stateKey(library))return
+ library=updated
+ if(placeName==='Projects')$('gallery').innerHTML=projectsHTML(true)
+ else await headquarters(placeName)
+}
+if(root)setInterval(()=>{
+ if(document.hidden)return
+ if(prefs.theme==='Automatic')preferences()
+ for(const clock of document.querySelectorAll('[data-started]')){
+  clock.textContent=Math.max(0,Math.floor(Date.now()/1000-Number(clock.dataset.started)))+' s'
+ }
+},1000)
+
+function toast(s){$('toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',6000)}
+window.onunhandledrejection=ev=>{toast(ev.reason.message);console.error(ev.reason)}
+async function api(op,d={}){let r=await fetch('/api',{method:'POST',headers:{'X-Studio':'NONCE_VALUE','Content-Type':'application/json'},body:JSON.stringify({op,id:pid,...d})}),v=await r.json();if(!r.ok)throw Error(v.error);return v}
+async function init(start=false){
+ let data=await api('list');tools=data.tools;supportsGallery=!!data.gallery
+ $('tools').innerHTML=Object.keys(tools).map(n=>'<div style="padding:3px 9px">'+(tools[n]?'● ':'○ ')+n+'</div>').join('')
+ if(!data.items.some(i=>i[0]===pid))pid=data.items[0]?.[0]||''
+ $('projects').innerHTML=data.items.map(([i,n])=>'<option value="'+i+'">'+e(n)+'</option>').join('')
+ $('projects').value=pid;localStorage.project=pid
+ if(start&&root&&data.items.some(x=>x[0]===location.hash.slice(1))){pid=location.hash.slice(1);$('projects').value=pid;localStorage.project=pid;return render()}
+ if(start&&prefs.landing!=='Last workspace')return headquarters(prefs.landing)
+ await render()
+}
+$('projects').onchange=()=>{pid=$('projects').value;page='Overview';g=null;current=0;init()}
+function card(s,c=''){return '<div class="card '+c+'">'+s+'</div>'}
+function modal(title,s){if(root)$('modal').classList.remove('drawer');$('modal').innerHTML='<header><h2>'+e(title)+'</h2>'+btn('close','Close')+'</header>'+s;$('modal').showModal()}
+function form(op,s,label){return '<form id="'+op+'">'+s+'<button class=primary>'+label+'</button><p id=err class=danger></p></form>'}
+function status(t){return t.state==='Backlog'&&!t.ready?'Waiting':t.state}
+function trace(){return p.events.filter(x=>page!=='Run history'||!agentFilter||p.tasks.some(t=>t.id===x[1]&&t.role===agentFilter)).map(([d,i,v])=>'<div class=line><small>'+e(d)+' · '+e(i)+'</small><br>'+e(v)+'</div>').join('')}
+function tile(t){
+ let locked=['Running','Testing','Done'].includes(t.state)
+ return card(avatar(roles.indexOf(t.role))+' '+e(t.priority||'Normal')+'<p><span class=tag>'+e(status(t))+'</span> '+e(t.role)+' · '+e(t.kind)+'</p><h3>'+e(t.title.slice(0,140))+'</h3><p>'+e(t.criteria.slice(0,120))+'</p>'+budget7(t)+t.deps.map(k=>'<p>↳ '+e(p.tasks.find(a=>a.id===k).title.slice(0,42))+'</p>').join('')+'<div class=row>'+btn('detail','Details',t.id)+(!locked&&t.ready&&!p.pause&&!p.busy&&p.mode!=='L0'?btn(t.starts?'rebuild':'run',t.starts?'Rebuild · AI':t.kind+' · AI',t.id,'primary'):'')+'</div>')
+}
+let hubTab='Knowledge', playback72,hubProject='',seed72=''
+const hubTabs=['Knowledge','Blueprint','Database','Timeline','Errors','Reports','Teach Me','Efficiency','Privacy']
+const intel=(action,data={})=>api('intel',{action,...data})
+const hbutton=(label,id=label)=>'<button type=button data-h="'+e(id)+'">'+e(label)+'</button>'
+const pretty=x=>'<pre>'+e(JSON.stringify(x,null,2))+'</pre>'
+function teachLink(q){return '<button type=button data-teach="'+e(q)+'">Teach Me</button>'}
+async function hub72(){
+ const box=$('hub72'),project=pid
+ if(!box)return
+ if(project!==hubProject){seed72='';hubProject=project}
+ clearInterval(playback72)
+ box.innerHTML='<div class="row hnav">'+hubTabs.map(x=>'<button aria-pressed="'+(x===hubTab)+'" data-tab="'+x+'">'+x+'</button>').join('')+'</div><section id=hbody aria-live=polite>Reading local evidence…</section>'
+ const body=$('hbody'),tab=hubTab
+ function redraw(){if(box.isConnected&&pid===project)hub72()}
+ const bind=(key,fn)=>{const b=body.querySelector('[data-h="'+key+'"]');if(b)b.onclick=async()=>{try{await fn()}catch(x){toast(x.message)}}}
+ box.onclick=ev=>{
+  const d=ev.target.dataset
+  if(d.source){intel('reference',{source:d.source}).then(src=>{if(pid===project)modal(d.source,'<pre>'+e(src)+'</pre>')}).catch(x=>toast(x.message));return}
+  if(d.tab||d.teach){hubTab=d.tab||'Teach Me';seed72=d.teach||'';redraw()}
+ }
+ async function download(action,opts={}){
+  const doc=await intel(action,{...opts,export:true})
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([doc],{type:'text/markdown'}));a.download=action+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ }
+ try{
+ if(tab==='Knowledge'){
+  const data=await intel('knowledge')
+  if(!body.isConnected)return
+  body.innerHTML=card('<small>RETURN TO WORK</small><div class=hgrid>'+data.summary.map(r=>'<div><b>'+e(r.section)+'</b><p>'+e(r.value.slice(0,125))+'</p></div>').join('')+'</div>')+
+   '<div class="row tools72"><input id=hq aria-label="Search knowledge" placeholder="Search project knowledge"><select id=hfilter aria-label="Category">'+opt(['All',...new Set(data.entries.map(r=>r.section))])+'</select>'+hbutton('Edit knowledge')+hbutton('Export Markdown')+'</div><div id=hresults></div>'
+  function filter(){
+   const rows=data.entries.filter(r=>($('hfilter').value==='All'||r.section===$('hfilter').value)&&JSON.stringify(r).toLowerCase().includes($('hq').value.toLowerCase()))
+   $('hresults').innerHTML=rows.slice(0,100).map(r=>card('<div class=row><b>'+e(r.section)+'</b><small>'+e(r.quality)+'</small></div><p>'+e(r.value)+'</p><div class=row>'+(/:\d+$/.test(r.source)?'<button data-source="'+e(r.source)+'">'+e(r.source)+'</button>':'<small>'+e(r.source)+'</small>')+''+(r.quality==='Unavailable'?'':teachLink(r.value.split(' = ')[0].slice(0,100)))+'</div>')).join('')||'No matching evidence'
+  }
+  $('hq').oninput=$('hfilter').onchange=filter;filter()
+  bind('Edit knowledge',async()=>{let text=prompt('Approved key=value · purpose, stack, setup, conventions, limitations or decision. Use key= to remove.');if(text){await api('decisions',{text});redraw()}})
+  bind('Export Markdown',()=>download('knowledge'))
+ }else if(tab==='Blueprint'||tab==='Database'){
+  let data=await intel(tab==='Database'?'schema':'architecture')
+  if(!body.isConnected)return
+  if(tab==='Blueprint')return diagram72(body,data)
+  body.innerHTML=card('<h2>SQLite explorer</h2><p>Read-only schema · no rows · declared foreign keys</p>'+(data.choices.length?'<div class="row tools72"><select aria-label="Database file" id=hfile>'+opt(data.choices)+'</select>'+hbutton('Inspect')+hbutton('Save snapshot')+'</div>':'No local SQLite files found.'))+'<div id=her></div>'
+  async function inspect(snapshot){
+   const res=await intel('schema',{file:$('hfile').value,snapshot})
+   if(!body.isConnected)return
+   let names=Object.keys(res.tables),links=[]
+   let nodes=names.map((name,id)=>{
+    const t=res.tables[name]
+    t.foreign.forEach(f=>{if(names.includes(f.table))links.push([id,names.indexOf(f.table),f.column+' → '+f.target])})
+    return {id,name,file:'Table · '+t.columns.length+(t.columns.length===1?' column':' columns'),tags:['Table'],detail:t}
+   })
+   $('her').innerHTML=card((snapshot?'Snapshot saved. ':'')+(res.baseline?'Changes since snapshot'+pretty(res.diff):'No prior snapshot.'))+'<div id=hermap></div>'
+   diagram72($('hermap'),{nodes,links},true)
+  }
+  bind('Inspect',()=>inspect(false));bind('Save snapshot',()=>inspect(true))
+ }else if(tab==='Timeline'){
+  let rows=await intel('timeline')
+  if(!body.isConnected)return
+  body.innerHTML='<div class="row tools72"><select id=hfilter aria-label="Event type">'+opt(['All',...new Set(rows.map(x=>x.kind))])+'</select>'+hbutton('Play')+hbutton('Pause')+'</div><div class=hsplit><div class=hlist id=hlist></div><div id=hevent></div></div>'
+  function timeline(){
+   clearInterval(playback72)
+   const list=rows.filter(x=>$('hfilter').value==='All'||x.kind===$('hfilter').value)
+   $('hlist').innerHTML=list.map((x,i)=>'<button data-i="'+i+'"><small>'+e(x.time?new Date(x.time*1000).toLocaleString():x.date)+' · '+e(x.kind)+'</small><br>'+e(x.title)+'</button>').join('')||'No events'
+   function show(i){if(!body.isConnected||i<0)return clearInterval(playback72)
+    $('hevent').innerHTML=card('<h3>'+e(list[i].title)+'</h3>'+pretty(list[i]))
+    Array.from($('hlist').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+    $('hlist').scrollTop=$('hlist').children[i].offsetTop-$('hlist').offsetTop
+   }
+   $('hlist').onclick=ev=>{let b=ev.target.closest('button');if(b)show(+b.dataset.i)}
+   if(list.length)show(0)
+   bind('Play',()=>{clearInterval(playback72);let i=list.length-1;show(i--);playback72=setInterval(()=>show(i--),1800)})
+   bind('Pause',()=>clearInterval(playback72))
+  }
+  $('hfilter').onchange=timeline;timeline()
+ }else if(tab==='Reports'||tab==='Efficiency'){
+  body.innerHTML=(tab==='Reports'?'<div class="row tools72"><select id=hperiod aria-label="Report period">'+opt(['All time','Daily','Weekly'])+'</select>'+hbutton('Export Markdown')+'</div>':'')+'<div id=hreport></div>'
+  const days=()=>[0,1,7][$('hperiod').selectedIndex]
+  async function report(){
+   let data=await intel(tab==='Reports'?'report':'usage',tab==='Reports'?{days:days()}:{})
+   if(!body.isConnected)return
+   $('hreport').innerHTML='<div class=hgrid>'+Object.entries(data).map(([key,value])=>card('<small>'+e(key.replace(/[A-Z]/g,x=>' '+x).toUpperCase())+'</small>'+(typeof value==='number'?'<big>'+value+'</big>':typeof value==='string'?'<p>'+e(value)+'</p>':pretty(value)))).join('')+'</div>'
+  }
+  if(tab==='Reports'){$('hperiod').onchange=report;bind('Export Markdown',()=>download('report',{days:days()}))}
+  await report()
+ }else if(tab==='Teach Me'){
+  body.innerHTML=card('<h2>Explore a symbol or question</h2><input id=hq aria-label="Learning topic" placeholder="What depends on login?" value="'+e(seed72)+'"><div class="row tools72"><select aria-label="Level" id=hlevel>'+opt(['Beginner','Intermediate','Advanced'])+'</select><select aria-label="Question" id=hintent>'+opt(['Purpose','Flow','Why','Alternatives','Impact','Tests','Next','Practice','Interview'])+'</select>'+hbutton('Explain locally')+hbutton('Accept & cache')+hbutton('Refresh')+hbutton('Clear cache')+hbutton('Ask Mira · Codex')+'</div><p>Local source guide · for deeper reasoning use /discuss in the terminal. Each AI turn consumes a Codex launch.</p>')+'<div id=hanswer></div>'
+  async function ask(opts={}){
+   const res=await intel('teach',{q:$('hq').value,level:$('hlevel').value,intent:$('hintent').value,...opts})
+   if(body.isConnected)$('hanswer').innerHTML=card('<small>'+e(res.cached?'Cached · '+res.cached:'Local evidence')+'</small><pre>'+e(res.answer)+'</pre>'+res.sources.map(x=>'<details><summary>'+e(x.file+':'+x.line+' · '+x.reason)+'</summary><pre>'+e(x.text)+'</pre></details>').join(''))
+  }
+  bind('Explain locally',ask);bind('Accept & cache',()=>ask({accept:true}));bind('Refresh',()=>ask({refresh:true}));bind('Clear cache',async()=>{await intel('clear');toast('Cache cleared')})
+  bind('Ask Mira · Codex',async()=>{
+   const subject=$('hq').value.trim()
+   if(!subject||!confirm('Authorize one read-only Codex discussion using selected source context? This may consume subscription usage.'))return
+   const requestId=crypto.randomUUID().replaceAll('-','')
+   const id=await api('discuss',{requestId,session:requestId,text:$('hlevel').value+' · '+$('hintent').value+' · '+subject,explain:true})
+   toast(id===requestId?'Discussion submitted · see Run history':'Cached explanation')
+   for(let j=0;j<120&&pid===project&&page==='Knowledge Hub';j++){
+    const result=await api('answer',{id:project,execution:id})
+    if(result.status!=='Running'){if(pid===project)modal(id===requestId?'Mira · '+result.status:'Cached explanation','<pre>'+e(result.handoff)+'</pre>');return}
+    await new Promise(done=>setTimeout(done,1000))
+   }
+  })
+  if(seed72)await ask()
+ }else if(tab==='Errors'){
+  const fixes=await intel('solutions')
+  body.innerHTML=card('<h2>Verified solutions</h2><p>Only accepted repairs with a matching regression pass qualify. Recheck applicability before use.</p>'+hbutton('Confirm solution'))+p.executions.filter(x=>x.previousSolutions?.length).map(x=>card('<small>'+e(x.stage+' · '+x.id)+'</small><h3>Possible previous solutions</h3>'+pretty(x.previousSolutions))).join('')+Object.entries(fixes).map(([key,r])=>card(pretty(r)+hbutton('Forget',key)+teachLink(r.signature))).join('')
+  bind('Confirm solution',async()=>{const task=prompt('Accepted task ID');if(task){const cause=prompt('Confirmed root cause');if(cause){await intel('confirm',{task,cause});redraw()}}})
+  for(let key in fixes)bind(key,async()=>{await intel('forget',{key});redraw()})
+ }else{
+  const cfg=await intel('privacy')
+  body.innerHTML=card('<h2>Project isolation</h2><p>PRIVATE by default. SHARED publishes owner decisions only to named workflows. COMPETITION keeps separate records. These application controls limit intelligence retrieval, not OS access or worker tools.</p><p>Use relative glob patterns in include, exclude and sensitive. Days controls answer and solution expiry. Changing policy clears local indexes, snapshots, cache and solutions.</p><textarea id=hconfig aria-label="Privacy JSON" style="min-height:340px">'+e(JSON.stringify(cfg,null,2))+'</textarea>'+hbutton('Apply privacy'))
+  bind('Apply privacy',async()=>{let policy=JSON.parse($('hconfig').value);if(confirm('Apply '+policy.mode+' and reset intelligence records? Shared workflows: '+policy.share.join(', '))){await intel('configure',{policy,authorize:true});redraw()}})
+ }
+ }catch(x){body.textContent=x.message}
+}
+
+function diagram72(body,data,er=false){
+ const {nodes,links}=data
+ if(!nodes.length){body.textContent='No visible nodes in this selection.';return}
+ body.innerHTML='<div class="row tools72"><input id=hfind aria-label="Find node" placeholder="Find a node"><select id=hmode aria-label="View">'+opt(er?['Relationships']:['Overview','Components','Dependencies','Request flow','Change impact'])+'</select><select aria-label="Component type" id=htag>'+opt(['All',...new Set(nodes.flatMap(n=>n.tags))])+'</select>'+hbutton('−','minus')+hbutton('+','plus')+'</div><p>'+(er?'Declared relationships':'Static evidence · tags and calls are inferred · arrows point to dependencies')+'</p><div class=hcanvas tabindex=0 aria-label="Scrollable diagram"></div><div id=hdetail></div>'
+ const area=body.querySelector('.hcanvas')
+ let scale=area.clientWidth<500?.7:1,focus=null
+ function draw(){
+  const mode=$('hmode').value,tag=$('htag').value,q=$('hfind').value.toLowerCase()
+  let base=nodes.filter(n=>(tag==='All'||n.tags.includes(tag))&&(n.name+' '+n.file).toLowerCase().includes(q))
+  if(mode==='Request flow'&&focus===null&&!q)base=base.filter(n=>n.tags.includes('API')||n.tags.includes('Entry point'))
+  let chosen=focus??base.find(n=>links.some(([a,b])=>a===n.id||b===n.id))?.id??base[0]?.id
+  if(chosen==null){area.innerHTML='No matching nodes';$('hdetail').innerHTML='';return}
+  let ids=new Set([chosen]),edges=[]
+  for(let depth=0;depth<3;depth++){
+   let prev=new Set(ids)
+   for(let [a,b] of links)if(ids.size<24&&((mode!=='Change impact'&&prev.has(a))||(mode!=='Request flow'&&prev.has(b)))){ids.add(a);ids.add(b)}
+  }
+  if(['Overview','Components','Relationships'].includes(mode))for(let n of base)if(ids.size<24)ids.add(n.id)
+  const visible=[...ids],pos=id=>{let j=visible.indexOf(id);return [20+245*(j%3),20+115*Math.floor(j/3)]}
+  const height=Math.ceil(ids.size/3)*115+30
+  let svg='<svg width="755" height="'+height+'" aria-hidden="true"><defs><marker id=arrow72 markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6Z" fill="var(--accent)"/></marker></defs>'
+  for(let [a,b,label] of links){
+   if(!ids.has(a)||!ids.has(b)||a===b)continue
+   let [x,y]=pos(a),[u,v]=pos(b)
+   const sign=u>x?1:-1
+   svg+='<path d="M'+(x+94+94*sign)+' '+(y+32)+' Q'+(x+u+188)/2+' '+(Math.min(y,v)+85)+' '+(u+94-94*sign)+' '+(v+32)+'" fill="none" stroke="var(--accent)" marker-end="url(#arrow72)"><title>'+e(label)+'</title></path>'
+  }
+  area.innerHTML='<div style="position:relative;width:755px;height:'+height+'px;zoom:'+scale+'">'+svg+'</svg>'+visible.map(id=>{
+   let n=nodes[id],[x,y]=pos(id)
+   return '<button class=hnode data-node="'+id+'" aria-pressed="'+(id===chosen)+'" style="left:'+x+'px;top:'+y+'px" title="'+e(n.file)+'">'+e(n.name)+'<br><small>'+e(er?n.file:mode==='Components'?n.file:n.tags.join(' · ')||n.kind)+'</small></button>'
+  }).join('')+'</div>'
+  let n=nodes[chosen],relations=links.filter(([a,b])=>a===chosen||b===chosen).slice(0,40)
+  $('hdetail').innerHTML=card('<small>'+e(n.file+(n.line?':'+n.line:''))+'</small><h2>'+e(n.name)+'</h2>'+teachLink(n.name)+(er?'<p>Observed columns and constraints</p>'+n.detail.columns.map(c=>'<div class=row><b>'+e(c.name)+'</b><small>'+e(c.type)+(c.pk?' · PK':'')+(c.required?' · required':'')+'</small></div>').join('')+pretty({foreign:n.detail.foreign,indexes:n.detail.indexes,constraints:n.detail.constraints})+'<div id=hrelated></div>':'<p>'+e(n.detail)+'</p><p>'+e(n.calls.join(', '))+'</p>')+relations.map(([a,b,l])=>'<div>'+e(nodes[a].name+' → '+nodes[b].name+' · '+l)+'</div>').join('')+'<p>'+e(p.tasks.filter(t=>t.changed?.includes(n.file)).map(t=>t.title+' '+(t.defect||'')).join(' · '))+'</p><small>Showing '+ids.size+' of '+nodes.length+' nodes. Search to narrow the graph.</small>')
+  if(er){
+   const detail=$('hrelated')
+   intel('search',{q:n.name}).then(res=>{
+    const refs=res.hits.filter(r=>['method','function','approx'].includes(r.kind)&&r.text.toLowerCase().includes(n.name.toLowerCase()))
+    if(detail.isConnected)detail.innerHTML='<small>Possible application references</small><p>'+e(refs.map(x=>x.file+':'+x.line+' '+x.name).join(', ')||'None in selection')+'</p>'
+   }).catch(x=>{detail.textContent=x.message})
+  }
+ }
+ area.onclick=ev=>{const b=ev.target.closest('[data-node]');if(b){focus=+b.dataset.node;draw();area.scrollLeft=area.scrollTop=0;area.querySelector('.hnode')?.focus({preventScroll:true})}}
+ $('hfind').oninput=$('hmode').onchange=$('htag').onchange=()=>{focus=null;draw()}
+ for(let key of ['minus','plus'])body.querySelector('[data-h='+key+']').onclick=()=>{scale=Math.max(.5,Math.min(2,scale+(key==='plus'?.15:-.15)));draw()}
+ draw()
+}
+
+let forceRender=false
+async function render(){
+ let n=++epoch
+ if(!pid)return headquarters()
+ let state=await api('state');if(n!==epoch)return
+ if(root&&page==='Virtual office'&&lastPage===pid+page&&!placeName&&!forceRender&&p){
+  const states=x=>JSON.stringify(x.terminals)+x.busy+x.tasks.map(t=>t.role+t.id+t.state+t.stage+t.activeAgent).join(',')
+  if(states(p)===states(state)){p=state;return}
+ }
+ let changed=placeName||lastPage!==pid+page
+ if(!changed&&JSON.stringify(p)===JSON.stringify(state)&&!forceRender)return
+ forceRender=false
+ p=state;placeName='';lastPage=pid+page
+ if(root)root.classList.remove('global')
+ topbar();workspaceMenu()
+ $('head').innerHTML='<div><div class=eyebrow>'+e(p.name)+' / '+e((p.terminals||[]).join(' + ')||'Terminal offline')+' / '+e(p.mode)+' · '+e(p.depth||'Economy')+'</div><h1>'+page+'</h1></div><div class=row>'+btn(p.pause?'resume':'stop',p.pause?'Resume':'Pause & stop','','danger')+btn('add','＋ New task','','primary')+'</div>'
+ let a=p.tasks,done=a.filter(t=>t.state==='Done').length,review=a.filter(t=>t.state==='Review'),usage=p.usage,token=k=>usage.some(x=>Number.isFinite(x[1][k]))?usage.reduce((s,x)=>s+(x[1][k]||0),0).toLocaleString():'—'
+ let s=''
+ if(page==='Overview'){
+ s=card('<span class=tag>'+e(p.linked?'Linked repository':'Local workspace')+'</span><h1 style="margin-top:12px">'+e(p.name)+'</h1><p>'+e(p.mapRoot)+'</p><div class=row>'+btn('plan','Plan a feature','','primary')+btn('nav','Open Code Map',2)+btn('nav','View tasks',1)+'</div>','hero')
+ s+='<div class=grid>'+[['Accepted',done+' / '+a.length],['Ready for review',review.length],['Codex starts',p.runs+' / '+p.limit],['Gate failures',a.filter(t=>t.gate==='Fail').length]].map(([l,v])=>card('<small>'+l+'</small><big>'+v+'</big>')).join('')+'</div><progress value="'+done+'" max="'+(a.length||1)+'"></progress><br><br><div class=grid>'+card('<h2>Decision inbox</h2>'+([...review,...a.filter(t=>['Blocked','Repair','Interrupted'].includes(t.state))].map(tile).join('')||'No decisions pending.'))+card('<h2>Latest activity</h2>'+trace().split('<div class=line>').slice(0,6).join('<div class=line>'))+'</div>'
+ }else if(page==='Task board'){
+ s='<p>Each task can depend on earlier tasks. Accept prerequisites to unlock the next step.</p><div class=board>'+[['Backlog','Queued'],['Running','Testing'],['Review','Repair','Blocked','Interrupted'],['Done']].map((v,j)=>'<div><h2>'+['Planned','In progress','Needs attention','Accepted'][j]+'</h2>'+a.filter(t=>v.includes(t.state)).map(tile).join('')+'</div>').join('')+'</div>'
+ }else if(page==='Virtual office'){
+ s=runstrip(p.executions||[])+'<p>One worker · ambient motion is decorative. Select an agent to see recorded assignments.</p>'+office(a)+teamRow(a)
+ }else if(page==='Memory'){
+ s=form('note','<label>Decision, requirement, idea or engineering lesson<textarea name=text required></textarea></label>','Save note')+'<p>The four latest notes can enter Codex prompts. Keep secrets out.</p>'+btn('maintenance','Find maintenance candidates')+btn('rules','Approve project rule')+btn('batch','Local audit')+'<h3>Reviewed conventions</h3>'+(p.rules||[]).map(x=>'<pre>'+e(x)+'</pre>').join('')+p.notes.map(t=>'<pre>'+e(t)+'</pre>').join('')
+ }else if(page==='Run history'){
+ s='<div class=grid>'+['input_tokens','cached_input_tokens','output_tokens'].map(x=>card('<small>'+x.replaceAll('_',' ')+'</small><big>'+token(x)+'</big>')).join('')+'</div><p>Reported totals only. Cached input is included in input. A dash means no usage was reported.</p>'+card(trace())
+ }else if(page==='Changes'){
+ s=card('<p>'+e(p.mapRoot)+'</p><pre id=diff>Loading…</pre>')
+ }else if(page==='Settings'){
+ s=card(form('settings','<label>Autonomy<select name=mode>'+opt(['L0','L1','L2','L3','L4'],p.mode)+'</select></label><p>L0 manual only · L1/L2 launch individually · L3/L4 allow explicitly queued jobs with explicit repairs. All require acceptance.</p><label>Verification suite<select name=tests>'+opt(['syntax','unittest','node','browser'],p.tests)+'</select></label><p>Syntax checks Python only. After inspecting changes, click Run checks. Functional suites execute local project code outside the Codex sandbox. Use trusted projects only. Browser requires installed Playwright tests.</p><label>Total Codex start cap (used '+p.runs+')<input type=number name=limit min=0 max=100 required value='+p.limit+'></label><label>Minutes per Codex execution<input name=minutes type=number min=1 max=60 required value='+p.minutes+'></label><label>Optional supported model ID<input name=model value="'+e(p.model)+'" placeholder="Codex default"></label>','Save project settings'))
+ }else if(page==='Code Map'||page==='Architecture'){
+ s='<div class=row>'+btn('scan','Refresh local')+btn('external','Run Graphify')+btn('zoom','Zoom +')+btn('out','Zoom −')+'<small id=engine>Reading source…</small></div><p>'+e(p.mapRoot)+'</p><div class=row><label>Symbol type <select id=kind><option value="">All symbols</option></select></label>'+btn('fullscreen','Fullscreen map')+btn('orbit','Network / direct')+btn('panels','Toggle panels')+'</div><div class=map>'+card('<input id=query placeholder="Find a function…" aria-label="Find a function"><div id=symbols class=symbols></div><div id=more></div>')+card('<div id=chart></div>','canvas')+'<div id=detail></div></div>'
+ }
+ if(page==='Task board'){
+  s=btn('workflow',prefs.layout==='Workflow'?'Board view':'Workflow view')+(prefs.layout==='Workflow'?workflow(a):dependencyView(a)+s)
+ }
+ if(page==='Virtual office')s+=btn('tour','Preview office walk')
+ if(page==='Run history')s=monitor(a)+s
+ if(page==='Knowledge Hub')s='<div id=hub72></div>'
+ if(page==='Architecture')s=btn('blueprint72','Interactive blueprint')+s
+ if(!s)s=workArea(a)
+ if(page==='Overview'){
+  let nextTask=a.find(t=>['Running','Testing'].includes(t.state))||a.find(t=>t.ready&&t.state!=='Done')
+  if(nextTask)s+=card('<h2>Current milestone</h2>'+tile(nextTask))
+ }
+ if(page==='Settings')s+=card(btn('provider','Check Codex connection')+btn('shutdown7','Stop idle Studio service'))
+ if(root&&changed){
+  $('view').classList.remove('enter')
+  void $('view').offsetWidth
+  $('view').classList.add('enter')
+  window.scrollTo(0,0)
+ }
+ const savedScroll=!changed&&root?document.querySelector('.board')?.scrollLeft:0
+ if(page==='Settings')s+=card(btn('policy7','Execution policy')+btn('profile7','Verification profile'))
+ if(page==='Memory')s=decisions71()+card(btn('inventory7','Repository intelligence'))+s
+ if(page==='Testing')s=card(btn('profile7','Discover checks')+'<p>Compilation alone is partial. Review the current revision before trusting executable checks.</p>')+s
+ if(page==='Analytics')s=telemetry71()+efficiency7()+runstrip(p.executions||[],true)+s
+ if(page==='Run history')s=runstrip(p.executions||[],true)+s
+ if(page==='Overview')s+=card(btn('preview7','Preview app')+btn('stoppreview','Stop preview'))+runstrip(p.executions||[])
+ $('view').innerHTML=s
+ if(page==='Knowledge Hub')await hub72()
+ if(savedScroll&&document.querySelector('.board'))document.querySelector('.board').scrollLeft=savedScroll
+ if(root&&page==='Task board')wireBoard()
+ if(page==='Changes'){try{let diff=await api('changes');if(n===epoch)$('diff').textContent=diff||'Clean working tree'}catch(x){if(n===epoch)$('diff').textContent=x.message}}
+ if(page==='Code Map'||page==='Architecture')await loadMap('cached')
+}
+
+async function loadMap(op){
+ let n=epoch
+ if(op==='external'&&!tools.graphify)return toast('Graphify CLI unavailable. Local map is active.')
+ let res=await api(op);if(n!==epoch)return;g=res
+ $('engine').textContent=g.engine+' · '+g.nodes.length+' symbols'
+ $('kind').innerHTML='<option value="">All symbols</option>'+[...new Set(g.nodes.map(n=>n.kind))].sort().map(k=>'<option>'+e(k)+'</option>').join('')
+ $('kind').onchange=$('query').oninput=()=>{symbolPage=0;search()}
+ symbolPage=0
+ if(root&&page==='Architecture')return modules()
+ search();await selectNode(g.nodes[current]?current:0)
+}
+let symbolPage=0,orbit=false
+function search(){
+ let q=$('query').value.toLowerCase()
+ let matches=g.nodes.map((n,i)=>[n,i]).filter(([n])=>(!$('kind').value||n.kind===$('kind').value)&&(n.name+' '+n.file+' '+n.doc).toLowerCase().includes(q))
+ let start=symbolPage*100
+ $('symbols').innerHTML=matches.slice(start,start+100).map(([n,i])=>btn('symbol',n.name,i,i===current?'primary':'')).join('')||'No matches'
+ $('more').innerHTML=(start?btn('previousSymbols','Previous symbols'):'')+(matches.length>start+100?btn('nextSymbols','Next symbols'):'')
+}
+async function selectNode(i){
+ current=i;search()
+ let n=g.nodes[i];if(!n){$('chart').textContent='No source files yet. Add code, then refresh.';return}
+ let prev=g.links.filter(x=>x[1]===i&&x[0]!==i),next=g.links.filter(x=>x[0]===i&&x[1]!==i)
+ let h=Math.max(380,90*Math.min(9,Math.max(prev.length,next.length))+60)
+ let paths='',boxes=''
+ function box(j,x,y,main=false){
+ let a=g.nodes[j];boxes+='<g class=node data-a=symbol data-id="'+j+'"><rect x="'+x+'" y="'+(y-29)+'" width="182" height="58" rx="12" fill="'+(main?'#16344b':'#e2f3ec')+'" stroke="#a0b7bd"/><text fill="'+(main?'white':'#16344b')+'" text-anchor="middle" x="'+(x+91)+'" y="'+(y-4)+'" font-size="14">'+e(a.name.slice(0,21))+'</text><text fill="'+(main?'#aadac9':'#466478')+'" text-anchor="middle" x="'+(x+91)+'" y="'+(y+15)+'" font-size="11">'+e(a.file.split('/').pop().slice(-23))+'</text></g>'
+ }
+ box(i,244,h/2,true)
+ ;[prev,next].forEach((list,r)=>list.slice(0,9).forEach((a,j)=>{
+ let y=h*(j+1)/(Math.min(list.length,9)+1)
+ box(a[r],r?480:8,y)
+ paths+='<path data-edge="'+a[0]+','+a[1]+'" d="M'+(r?'426 '+h/2+' C455 '+h/2+' 455 '+y+' 480 '+y:'190 '+y+' C215 '+y+' 215 '+h/2+' 244 '+h/2)+'" stroke="#46897c" stroke-width="2" marker-end="url(#arrow)"><title>'+e(a[2])+'</title></path>'
+ }))
+ $('chart').innerHTML='<small>Incoming → selected → outgoing · up to 9 per side</small><svg style="width:'+zoom*100+'%" viewBox="0 0 670 '+h+'"><defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#46897c"/></marker></defs>'+paths+boxes+'</svg><p>Static links can miss dynamic calls or match unrelated names. Inspect source before editing.</p>'
+ if(orbit&&root)network(i)
+ let file=p.mapRoot.replaceAll('\\','/')+'/'+n.file
+ $('detail').innerHTML=card('<span class=tag>'+e(n.kind)+' · '+e(n.origin||'local')+'</span><h2>'+e(n.signature||n.name)+'</h2><p>'+e(n.file)+':'+n.line+'</p><p>'+e(n.doc||'No source description. Read the snippet or request an explanation.')+'</p><div class=row><a href="vscode://file/'+file.split('/').map(x=>/^[A-Za-z]:$/.test(x)?x:encodeURIComponent(x)).join('/')+':'+n.line+'">Open in VS Code</a>'+btn('explain','Explain · new task')+btn('modify','Request change')+'</div><pre id=snippet></pre><small>Names referenced</small><p>'+e(n.calls.join(', '))+'</p>'+[...prev,...next].slice(0,40).map(([a,b,r])=>'<div class=line>'+e(r)+' '+btn('symbol',g.nodes[a===i?b:a].name,a===i?b:a)+'</div>').join(''))
+ let captured=g,requestEpoch=epoch,src=await api('source',{index:i});if(epoch===requestEpoch&&captured===g&&i===current&&$('snippet')){ $('snippet').textContent=src;if(root)explore(n,i,prev,next,src) }
+}
+function inspect(t){
+ let id=t.id,open=!['Running','Testing','Done'].includes(t.state)
+ modal(t.kind+' · '+t.role,'<h3>'+e(t.title)+'</h3><p>'+e(t.criteria)+'</p><p>'+e(t.work||p.root)+'</p><span class=tag>'+e(status(t))+' '+e(t.gate)+'</span><pre>'+e(t.result||'No Codex response recorded.')+'</pre><pre>'+e(t.report||'No gate report yet.')+'</pre>'+e(t.evidence)+'<div class=row>'+btn('copy','Manual prompt',id)+(open?(t.kind==='Build'?btn('test','Run checks',id):'')+btn('feedback','Revise',id)+(t.state==='Review'?btn('accept','Accept',id,'primary')+(t.kind==='Plan'?btn('expand','Accept & create tasks',id):''):'')+(['L3','L4'].includes(p.mode)?btn('queue','Approve queue',id):''):'')+'</div>')
+}
+function dependencyView(tasks){
+ if(!tasks.some(t=>t.deps.length))return ''
+ return card('<details><summary>Task dependencies</summary>'+tasks.filter(t=>t.deps.length).map(t=>{
+   let parents=t.deps.map(id=>tasks.find(a=>a.id===id)).filter(Boolean)
+   return '<div class=line>'+parents.map(a=>btn('detail',a.title,a.id)).join(' + ')+' → '+btn('detail',t.title,t.id)+'</div>'
+ }).join('')+'</details>')
+}
+document.addEventListener('click',async ev=>{
+ let el=ev.target.closest('[data-a]');if(!el)return
+ let {a,id}=el.dataset,t=p?.tasks.find(x=>x.id===id)
+ if(root&&el.closest('#results'))$('modal').close()
+ if(a==='home')return headquarters(id||'Headquarters')
+ if(a==='palette')return palette()
+ if(a==='findFunction'){page='Code Map';forceRender=true;await render();$('query')?.focus();return}
+ if(a==='personal')return personalize()
+ if(a==='agent')return inspectAgent(+id)
+ if(a==='list')return $('gallery').classList.toggle('list')
+ if(a==='focus')return root.classList.toggle('focus')
+ if(a==='collapse')return root.classList.toggle('narrow')
+ if(a==='workflow'){prefs.layout=prefs.layout==='Board'?'Workflow':'Board';forceRender=true;return render()}
+ if(a==='open'){
+  pid=id;current=0;g=null;page='Overview'
+  metadata[id]={...metadata[id],opened:Date.now()};saveLooks();return init()
+ }
+ if(['archive','pin','emblem'].includes(a)){
+  let m=metadata[id]||={}
+  if(a==='emblem'){
+   const choices=['folder','terminal','map','git','pulse','book']
+   m.icon=choices[(choices.indexOf(m.icon||'folder')+1)%choices.length]
+  }else if(a==='archive')m.archived=!m.archived
+  else m.pin=!m.pin
+  saveLooks()
+  if($('gallery'))$('gallery').innerHTML=projectsHTML(true)
+  else await headquarters()
+  return
+ }
+ if(a==='connect'){
+  modal('Connect project',form('create','<label>Project name<input name=name required></label><label>Existing application folder<input name=path required placeholder="Absolute path"></label><p>Choose a trusted local repository.</p>','Open workspace'))
+  return
+ }
+ if(a==='close')return $('modal').close()
+ if(a==='provider'){
+   let v=await api('provider')
+   return modal('Codex connection','<p>'+e(v.version)+' · '+e(v.authentication)+'</p><p>CLI JSON stream: '+(v.jsonStream?'supported':'unavailable')+'<br>Read-only execution: '+(v.readOnly?'supported':'unavailable')+'<br>Workspace writes: '+(v.workspaceWrite?'supported':'unavailable')+'</p><p>Interactive approvals and thread resume are unavailable in this adapter. '+e(v.usage)+'.</p>')
+ }
+ if(a==='blueprint72'){hubTab='Blueprint';page='Knowledge Hub';forceRender=true;return render()}
+ if(a==='nav'){forceRender=true;page=pages[+id];return render()}
+ if(a==='new')return modal('New workspace',form('create','<label>Project name<input name=name required></label><label>Existing application folder (optional)<input name=path placeholder="C:\\Projects\\Example"></label><p>Leave blank for a new folder. Link only trusted application code. Keep backups and secrets elsewhere.</p>','Open workspace'))
+ if(a==='demo'){current=0;g=null;pid=await api('create',{name:'Signal Desk · sample',demo:true});await api('add',{title:'Verify incident resolution',criteria:'Resolve an incident and reject blank titles.',kind:'Build',role:'Sam',deps:[]});page='Task board';return init()}
+ if(['add','plan','explain','modify'].includes(a)){
+ let n=g?.nodes[current],desc=['explain','modify'].includes(a)?(a==='explain'?'Explain ':'Change ')+n.name+' in '+n.file+':'+n.line+' · ':''
+ return modal('New task',form('add','<label>Goal<textarea name=title required maxlength=5000>'+e(desc)+'</textarea></label><label>Acceptance criteria<textarea name=criteria></textarea></label><label>Action<select name=kind>'+opt(['Build','Inspect','Plan'],a==='plan'?'Plan':a==='explain'?'Inspect':'Build')+'</select></label><label>Role<select name=role>'+opt(roles,a==='explain'?'Kai':a==='plan'?'Dev':'Lead')+'</select></label><label>Prerequisites (optional)<select name=deps multiple>'+p.tasks.map(t=>'<option value="'+t.id+'">'+e(t.title.slice(0,80))+'</option>').join('')+'</select></label>','Add to board'))
+ }
+ if(a==='preview7'){
+   let f=await api('profile')
+   let names=['static','fastapi','vite'].filter(n=>f.options[n])
+   if(!names.length)return toast('No root index.html, main.py FastAPI app or installed Vite detected.')
+   let name=names.length===1?names[0]:prompt('Choose a preview: '+names.join(', '),names[0])
+   if(!names.includes(name))return
+   if(name!=='static'&&!confirm('Run trusted project code with your user permissions for up to one hour? '+f.options[name].argv.join(' ')))return
+   let url=await api('preview',{name,stamp:f.stamp})
+   return modal('Preview requested · allow time for startup','<a target="_blank" rel="noopener" href="'+e(url)+'">'+e(url)+'</a>')
+ }
+ if(a==='stoppreview')return toast(await api('preview',{stop:true}))
+ if(a==='inventory7'){modal('Repository intelligence','<pre>'+e(JSON.stringify(await api('summary'),null,2))+'</pre>');return}
+ if(a==='shutdown7'){
+   if(confirm('Stop the idle Studio service and its preview for all projects?')){
+    await api('shutdown');location.replace('about:blank')
+   }
+   return
+ }
+ if(a==='execution'){
+  let r=(await api('history',{execution:id})).find(x=>x.id===id)
+  if(r){delete r.context;modal('Execution evidence','<pre>'+e(JSON.stringify(r,null,2))+'</pre>')}
+  return
+ }
+ if(a==='docs71')return modal('Markdown inventory','<p>Estimates at four characters per token. File size does not establish model usage.</p><pre>'+e(JSON.stringify(await api('documents'),null,2))+'</pre>')
+ if(a==='decision71'){
+  let text=prompt('key=value to save or key= to forget')
+  if(text){await api('decisions',{text});forceRender=true;return render()}
+  return
+ }
+ if(a==='policy7')return policy7()
+ if(a==='save7'){await api('policy',{depth:$('depth7').value,budget:$('limit7').value});$('modal').close();forceRender=true;return render()}
+ if(a==='profile7')return profile7()
+ if(a==='trust7'){
+  let names=Array.from(document.querySelectorAll('[name=check7]:checked'),x=>x.value)
+  await api('trust',{stamp:id,names});$('modal').close();toast('Revision trusted');return render()
+ }
+ if(a==='detail'){
+   inspect(t)
+   $('modal').insertAdjacentHTML('beforeend',budget7(t)+'<p>'+e(t.workflow?.state)+' · '+e((t.workflow?.required||[]).map(k=>(t.workflow.evidence[k]?'✓ ':'○ ')+k).join(' → '))+'</p><pre>'+e(JSON.stringify({stageEvidence:t.workflow?.evidence,checkpoint:t.checkpoint,independent:t.verdicts,checks:t.checks},null,2))+'</pre>')
+   if(!['Running','Testing','Done'].includes(t.state))$('modal').querySelector('.row').insertAdjacentHTML('beforeend',btn('checkpoint','Checkpoint',id)+(t.kind==='Build'?btn('review','Review · AI',id)+btn('repair','Repair · AI',id):'')+(t.canResume&&['Blocked','Interrupted'].includes(t.state)?btn('continue','Resume · AI',id):''))
+   $('modal').querySelector('.row').insertAdjacentHTML('beforeend',btn('handoff','View handoff',id))
+   if(t.state==='Backlog')$('modal').querySelector('.row').insertAdjacentHTML('beforeend',btn('schedule','Edit schedule',id))
+   return
+ }
+ if(a==='schedule')return modal('Edit schedule',form('schedule','<input type=hidden name=task value="'+e(id)+'"><label>Queue priority<select name=priority>'+opt(['High','Normal','Low'],t.priority||'Normal')+'</select></label><label>Role<select name=role>'+opt(roles,t.role)+'</select></label><label>Prerequisites<select multiple name=deps>'+p.tasks.filter(x=>x.id!==id).map(x=>'<option value="'+e(x.id)+'" '+(t.deps.includes(x.id)?'selected':'')+'>'+e(x.title)+'</option>').join('')+'</select></label>','Save schedule'))
+ if(a==='orbit'){orbit=!orbit;return selectNode(current)}
+ if(a==='panels')return document.querySelector('.map').classList.toggle('wide')
+ if(a==='tour')return officeTour()
+ if(a==='symbol')return selectNode(+id)
+ if(a==='nextSymbols'||a==='previousSymbols'){symbolPage+=a==='nextSymbols'?1:-1;return search()}
+ if(a==='fullscreen'){if(document.fullscreenElement)return document.exitFullscreen();return $('view').requestFullscreen()}
+ if(a==='handoff'){
+   let prerequisites=t.deps.map(k=>p.tasks.find(x=>x.id===k)?.title).filter(Boolean)
+   let sections=[
+     ['Objective',t.title],['Acceptance criteria',t.criteria],['Workspace',t.work||p.mapRoot],
+     ['Base revision',t.base],['Prerequisites',prerequisites.join('\n')],['Job ID',t.job],
+     ['Provider thread',t.threadId],['Recorded result',t.result],['Tests and evidence',t.report],
+     ['Reviewer evidence',t.evidence],['Task state',status(t)]
+   ]
+   return modal('Task handoff',sections.filter(([,v])=>v).map(([label,v])=>'<h3>'+e(label)+'</h3><pre>'+e(v)+'</pre>').join(''))
+ }
+ if(a==='zoom'||a==='out'){
+  zoom=Math.min(3,Math.max(.6,zoom+(a==='zoom'?.25:-.25)))
+  const svg=$('chart').querySelector('svg')
+  if(svg)svg.style.width=zoom*100+'%'
+  return
+ }
+ if(a==='scan'||a==='external'){
+  el.disabled=true
+  $('engine').textContent='Indexing local source...'
+  try{await loadMap(a)}catch(err){if($('engine'))$('engine').textContent=err.message}
+  finally{el.disabled=false}
+  return
+ }
+ if(a==='copy'){let v=await api('prompt',{task:id});modal('Use in Codex','<p>Open the intended code folder first. Review the prompt and permissions.</p><textarea style="height:300px" readonly>'+e(v)+'</textarea>');try{await navigator.clipboard.writeText(v)}catch{}return}
+ let d={task:id}
+ if(['run','queue','test','review','repair','continue','rebuild'].includes(a)){
+ if(['run','repair','rebuild'].includes(a)&&t.kind==='Build'){
+  let revision=(await api('profile')).stamp
+  if((p.workspaceStamp&&revision!==p.workspaceStamp)||(!p.workspaceStamp&&p.linked&&p.root!==p.mapRoot)){
+   if(!confirm('Confirm you inspected the current workspace and authorize editing alongside existing changes. Revision '+revision))return
+   d.ack=revision
+  }
+ }
+ if(a==='repair'){d.defect=prompt('Specific defect to repair');if(!d.defect)return}
+ if(a==='rebuild'&&!confirm('Start another development attempt on the current files? Previous evidence stays in Run history.'))return
+ if(a!=='queue')d.requestId=crypto.randomUUID()
+ const forecast=a==='test'?null:await api('forecast',{task:id,action:a})
+ const range=forecast?'\nEstimated raw '+forecast.estimatedRaw.join('–')+' ('+forecast.confidence+') · '+forecast.availableLaunches+' launches left · '+forecast.warning:''
+ if(!confirm((a==='test'?'Run local checks':a==='queue'?'Authorize queued Codex work':a+' · Codex · '+(t.risk?.stages||[]).join(' → '))+' for '+t.title.slice(0,100)+'?\n'+(t.work||p.root)+range+'\nSuite: '+(p.profile?.names?.join(', ')||p.tests)+'. Test suites run trusted code directly on your computer. Linked builds use a dedicated worktree. Codex runs use your allowance.'))return
+ }
+ if(a==='rules'){d.text=prompt('Record a reviewed engineering convention. Recent rules enter task context.');if(!d.text)return}
+ if(a==='batch'){modal('Local audit','<pre>'+e(JSON.stringify(await api('batch'),null,2))+'</pre>');return}
+ if(a==='feedback'){d.text=prompt('What should change?');if(!d.text)return}
+ if(a==='accept'||a==='expand'){d.expand=a==='expand';a='accept';d.evidence=prompt('How did you verify this task? Required if functional checks are missing.');if(d.evidence===null)return}
+ $('modal').close();await api(a,d);await render()
+ if(a==='accept'&&prefs.rewards==='On'){
+  toast('Milestone accepted')
+  if(root&&root.dataset.motion!=='Off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)$('toast').animate([{transform:'translateY(12px)',opacity:0},{transform:'translateY(0)',opacity:1}],300)
+ }
+})
+document.addEventListener('submit',async ev=>{
+ ev.preventDefault()
+ let f=ev.target,fd=new FormData(f),d=Object.fromEntries(fd)
+ if(f.id==='personal'){
+  prefs={...prefs,...d};localStorage.hqPrefs=JSON.stringify(prefs);preferences()
+  $('modal').close();forceRender=true
+  return placeName?headquarters(placeName):render()
+ }
+ d.deps=fd.getAll('deps')
+ try{let v=await api(f.id,d);$('modal').close()
+ if(f.id==='create'){pid=v;page='Overview';current=0;g=null;await init();return}
+ if(f.id==='add')page='Task board'
+ await render();toast('Saved')
+ }catch(x){let a=f.querySelector('#err');if(a)a.textContent=x.message;else toast(x.message)}
+})
+setInterval(()=>{
+ if(document.hidden||$('modal').open)return
+ if(placeName&&library.some(x=>x.tasks.some(t=>['Running','Testing','Queued'].includes(t.state)))){
+  refreshGallery()
+  return
+ }
+ if(!placeName&&p&&!$('modal').open&&!document.hidden&&['Task board','Run history','Overview','Virtual office','Testing','Analytics','Memory'].includes(page)&&!document.querySelector('input:focus,textarea:focus,select:focus'))render()},1800)
+init(true)
+</script></html>

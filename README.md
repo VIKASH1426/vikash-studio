@@ -23,7 +23,7 @@ A coding agent saying "done" is not evidence. Vikash Studio puts a deterministic
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
     You[You: terminal or dashboard] --> C[Controller]
     C --> R{Risk}
     R -->|low| B[Builder]
